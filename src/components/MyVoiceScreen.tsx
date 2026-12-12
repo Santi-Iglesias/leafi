@@ -11,6 +11,7 @@ import { VoiceMessageDialog } from "@/components/VoiceMessageDialog";
 import { WordBoard } from "@/components/WordBoard";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { useSettings } from "@/lib/SettingsProvider";
+import { MAIN_CONTENT_ID } from "@/lib/skipToContent";
 import {
   isSpeechSupported,
   prepareSpeech,
@@ -474,7 +475,11 @@ export function MyVoiceScreen() {
     <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-5">
       <AppHeader />
 
-      <main className="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-4">
+      <main
+        id={MAIN_CONTENT_ID}
+        tabIndex={-1}
+        className="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-4"
+      >
         <h1 className="sr-only">{dictionary.voice.pageTitle}</h1>
 
         {storageFailed ? (

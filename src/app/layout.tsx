@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { DocumentTitleSync } from "@/components/DocumentTitleSync";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
+import { SkipToContent } from "@/components/SkipToContent";
+import { getDocumentTitle } from "@/lib/documentTitle";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { DEFAULT_LOCALE, dictionaries } from "@/lib/i18n/dictionaries";
 import { SettingsProvider } from "@/lib/SettingsProvider";
@@ -11,7 +14,7 @@ const defaultDictionary = dictionaries[DEFAULT_LOCALE];
 const settingsInitScript = getSettingsInitScript();
 
 export const metadata: Metadata = {
-  title: `${defaultDictionary.app.name} — ${defaultDictionary.app.tagline}`,
+  title: getDocumentTitle("/", DEFAULT_LOCALE),
   description: defaultDictionary.app.description,
   appleWebApp: {
     capable: true,
@@ -51,7 +54,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-dvh bg-canvas text-ink antialiased">
         <PwaRegistrar />
         <SettingsProvider>
-          <LocaleProvider>{children}</LocaleProvider>
+          <LocaleProvider>
+            <DocumentTitleSync />
+            <SkipToContent />
+            {children}
+          </LocaleProvider>
         </SettingsProvider>
       </body>
     </html>

@@ -23,6 +23,7 @@ import {
 import { buildPassportUrl } from "@/lib/passportLink";
 import { loadPassport, savePassport } from "@/lib/passportStorage";
 import { generateQrCode, type QrCodeData } from "@/lib/qr";
+import { MAIN_CONTENT_ID } from "@/lib/skipToContent";
 
 interface GeneratedShare {
   url: string;
@@ -174,7 +175,11 @@ export function PassportScreen() {
     <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 px-3 py-2 sm:gap-5 sm:px-6 sm:py-5">
       <AppHeader />
 
-      <main className="flex min-w-0 flex-1 flex-col gap-5">
+      <main
+        id={MAIN_CONTENT_ID}
+        tabIndex={-1}
+        className="flex min-w-0 flex-1 flex-col gap-5"
+      >
         <div className="flex flex-col gap-2">
           <h1
             ref={headingRef}

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { PassportScreen } from "@/components/PassportScreen";
-import { DEFAULT_LOCALE, dictionaries } from "@/lib/i18n/dictionaries";
-
-const defaultDictionary = dictionaries[DEFAULT_LOCALE];
+import { getDocumentTitle } from "@/lib/documentTitle";
+import { DEFAULT_LOCALE } from "@/lib/i18n/dictionaries";
 
 export const metadata: Metadata = {
-  title: `${defaultDictionary.passport.pageTitle} — ${defaultDictionary.app.name}`,
+  title: getDocumentTitle("/pasaporte", DEFAULT_LOCALE),
 };
 
 export default function PassportPage() {

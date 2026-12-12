@@ -13,6 +13,7 @@ import {
   type PhraseId,
 } from "@/lib/phrases";
 import { useSettings } from "@/lib/SettingsProvider";
+import { MAIN_CONTENT_ID } from "@/lib/skipToContent";
 import {
   isSpeechSupported,
   prepareSpeech,
@@ -108,7 +109,7 @@ export function SpeakNowScreen() {
     <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-5">
       <AppHeader />
 
-      <main className="flex-1">
+      <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1">
         <h1 className="sr-only">{dictionary.nav.speakNow}</h1>
         <section aria-label={dictionary.speakNow.phrasesLabel}>
           <div className="leafi-large-stack leafi-large-stack-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">

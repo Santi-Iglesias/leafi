@@ -10,6 +10,7 @@ import {
   decodePassportFromHash,
   type DecodePassportErrorReason,
 } from "@/lib/passportLink";
+import { MAIN_CONTENT_ID } from "@/lib/skipToContent";
 
 type SharedViewState =
   | { status: "reading" }
@@ -66,7 +67,11 @@ export function SharedPassportScreen() {
         </BigButton>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4">
+      <main
+        id={MAIN_CONTENT_ID}
+        tabIndex={-1}
+        className="flex flex-1 flex-col gap-4"
+      >
         {state.status === "reading" ? (
           <p className="rounded-2xl border-2 border-border bg-surface p-5 text-lg font-medium text-ink-muted">
             {dictionary.passport.shared.reading}

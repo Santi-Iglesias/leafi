@@ -5,7 +5,9 @@ export const CACHE_PREFIX = "leafi-cache-";
 const EXCLUDED_EXACT_PATHS = new Set([
   "sw.js",
   "404.html",
+  "404.txt",
   "500.html",
+  "500.txt",
   "404/index.html",
   "500/index.html",
   "_not-found",
@@ -19,7 +21,13 @@ const EXCLUDED_EXACT_PATHS = new Set([
   "_error.txt",
 ]);
 
-const EXCLUDED_PREFIXES = ["_not-found/", "_global-error/", "_error/"];
+const EXCLUDED_PREFIXES = [
+  "404/",
+  "500/",
+  "_not-found/",
+  "_global-error/",
+  "_error/",
+];
 
 const ROOT_ASSET_FILES = new Set([
   "manifest.webmanifest",

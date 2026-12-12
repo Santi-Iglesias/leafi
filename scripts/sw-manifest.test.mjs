@@ -55,10 +55,15 @@ describe("toPrecacheUrl", () => {
   it("excludes sw.js, error pages, internal not-found files, source maps, and hidden files", () => {
     expect(toPrecacheUrl("sw.js")).toBeNull();
     expect(toPrecacheUrl("404.html")).toBeNull();
+    expect(toPrecacheUrl("404.txt")).toBeNull();
+    expect(toPrecacheUrl("404/index.html")).toBeNull();
+    expect(toPrecacheUrl("404/__next.404.__PAGE__.txt")).toBeNull();
     expect(toPrecacheUrl("500.html")).toBeNull();
+    expect(toPrecacheUrl("500.txt")).toBeNull();
     expect(toPrecacheUrl("_not-found.html")).toBeNull();
     expect(toPrecacheUrl("_not-found.txt")).toBeNull();
     expect(toPrecacheUrl("_not-found/index.html")).toBeNull();
+    expect(toPrecacheUrl("_not-found/__next._not-found.__PAGE__.txt")).toBeNull();
     expect(toPrecacheUrl("_next/static/chunks/app.js.map")).toBeNull();
     expect(toPrecacheUrl(".DS_Store")).toBeNull();
     expect(toPrecacheUrl("icons/.DS_Store")).toBeNull();

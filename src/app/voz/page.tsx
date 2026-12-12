@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { MyVoiceScreen } from "@/components/MyVoiceScreen";
-import { DEFAULT_LOCALE, dictionaries } from "@/lib/i18n/dictionaries";
-
-const defaultDictionary = dictionaries[DEFAULT_LOCALE];
+import { getDocumentTitle } from "@/lib/documentTitle";
+import { DEFAULT_LOCALE } from "@/lib/i18n/dictionaries";
 
 export const metadata: Metadata = {
-  title: `${defaultDictionary.voice.pageTitle} — ${defaultDictionary.app.name}`,
+  title: getDocumentTitle("/voz", DEFAULT_LOCALE),
 };
 
 export default function VoicePage() {

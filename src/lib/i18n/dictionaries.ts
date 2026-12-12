@@ -16,6 +16,7 @@ export interface Dictionary {
     name: string;
     tagline: string;
     description: string;
+    skipToContent: string;
   };
   header: {
     settings: string;
@@ -246,6 +247,12 @@ export interface Dictionary {
       systemVoices: string;
     };
   };
+  notFound: {
+    pageTitle: string;
+    heading: string;
+    description: string;
+    backToSpeakNow: string;
+  };
 }
 
 export const dictionaries: Record<Locale, Dictionary> = {
@@ -255,6 +262,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       tagline: "Tu forma de comunicarte importa.",
       description:
         "Comunicador accesible con frases grandes con voz, tablero de pictogramas y pasaporte de comunicación por QR.",
+      skipToContent: "Saltar al contenido",
     },
     header: {
       settings: "Ajustes",
@@ -654,6 +662,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
           "La voz la provee el navegador o el sistema del teléfono.",
       },
     },
+    notFound: {
+      pageTitle: "Página no encontrada",
+      heading: "No encontramos esta página",
+      description:
+        "La dirección puede estar mal escrita o esta página no existe en Leafi.",
+      backToSpeakNow: "Volver a Hablar ya",
+    },
   },
   en: {
     app: {
@@ -661,6 +676,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       tagline: "Your way of communicating matters.",
       description:
         "Accessible communicator with large spoken phrases, a symbol board, and a QR communication passport.",
+      skipToContent: "Skip to content",
     },
     header: {
       settings: "Settings",
@@ -1052,6 +1068,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
           "There are no accounts or analytics, and Leafi is not an emergency service.",
         systemVoices: "Voices are provided by your browser or phone system.",
       },
+    },
+    notFound: {
+      pageTitle: "Page not found",
+      heading: "We could not find this page",
+      description:
+        "The address may be mistyped or this page does not exist in Leafi.",
+      backToSpeakNow: "Back to Speak now",
     },
   },
 };
