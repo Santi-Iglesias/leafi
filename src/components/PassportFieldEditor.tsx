@@ -42,10 +42,10 @@ export function PassportFieldEditor({
   };
 
   const sharedInputClassName =
-    "w-full rounded-xl border-2 border-border bg-surface px-4 py-3 text-lg text-ink focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus";
+    "w-full rounded-2xl border-2 border-border bg-canvas px-4 py-3 text-lg text-ink focus:bg-surface focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus";
 
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5">
+    <div className="leafi-card flex flex-col gap-2.5 rounded-3xl p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <label
           htmlFor={inputId}

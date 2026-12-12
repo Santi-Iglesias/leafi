@@ -54,7 +54,7 @@ export function QrFullscreenDialog({
       className="inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-canvas p-0 text-ink backdrop:bg-canvas"
     >
       {shouldShow && qr ? (
-        <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col justify-between gap-6 px-4 py-5 sm:px-8 sm:py-8">
+        <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col justify-between gap-6 px-4 pt-[max(1.25rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:px-8 sm:py-8">
           <div className="flex flex-1 flex-col items-center justify-center gap-4">
             <h2
               id={headingId}
@@ -63,7 +63,7 @@ export function QrFullscreenDialog({
               {personName.trim() || dictionary.passport.share.fullscreenTitle}
             </h2>
 
-            <div className="w-full max-w-[min(88vw,28rem)] rounded-2xl border-2 border-border bg-white p-2">
+            <div className="leafi-card w-full max-w-[min(88vw,28rem)] rounded-3xl bg-white p-2.5">
               <QrCodeSvg qr={qr} label={dictionary.passport.share.qrLabel} />
             </div>
 

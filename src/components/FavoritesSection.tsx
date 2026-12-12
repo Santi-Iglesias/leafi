@@ -39,7 +39,7 @@ export function FavoritesSection({
       </h2>
 
       {favorites.length === 0 ? (
-        <p className="rounded-xl border-2 border-border bg-surface p-4 text-base leading-relaxed text-ink-muted break-words">
+        <p className="leafi-card rounded-3xl p-5 text-base leading-relaxed text-ink-muted break-words">
           {dictionary.voice.favorites.empty}
         </p>
       ) : (
@@ -52,10 +52,10 @@ export function FavoritesSection({
               <li
                 key={favorite.id}
                 className={[
-                  "flex flex-col gap-2 rounded-xl border-2 bg-surface p-2.5",
+                  "flex flex-col gap-2.5 rounded-3xl p-3",
                   isEditing
-                    ? "border-primary border-l-4 border-l-accent"
-                    : "border-border",
+                    ? "leafi-tone-peach leafi-tone-card border-l-4 border-l-accent"
+                    : "leafi-card",
                 ].join(" ")}
               >
                 <BigButton

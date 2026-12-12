@@ -32,18 +32,18 @@ export function PhoneUsageSection() {
 
   const copy = dictionary.settings.phoneUsage;
   const offlineStatusText = copy.offlineStatus[snapshot.offlineStatus];
-  const offlineBorderClass =
+  const offlineStatusClasses =
     snapshot.offlineStatus === "active"
-      ? "border-primary border-l-4"
+      ? "leafi-tone-sage leafi-tone-card border-l-4 border-l-primary"
       : snapshot.offlineStatus === "unsupported" ||
           snapshot.offlineStatus === "inactive"
-        ? "border-border border-l-4 border-l-accent"
-        : "border-border";
+        ? "leafi-tone-peach leafi-tone-card border-l-4 border-l-accent"
+        : "leafi-tray";
 
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-w-0 flex-col gap-3 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5"
+      className="leafi-card flex min-w-0 flex-col gap-3 rounded-3xl p-4 sm:p-5"
     >
       <h2
         id={headingId}
@@ -55,15 +55,15 @@ export function PhoneUsageSection() {
       <p
         role="status"
         className={[
-          "rounded-xl border-2 bg-canvas px-4 py-3 text-base font-semibold leading-relaxed text-ink break-words",
-          offlineBorderClass,
+          "rounded-2xl px-4 py-3 text-base font-semibold leading-relaxed text-ink break-words",
+          offlineStatusClasses,
         ].join(" ")}
       >
         {offlineStatusText}
       </p>
 
       {snapshot.installState === "installed" ? (
-        <p className="rounded-xl border-2 border-primary border-l-4 bg-canvas px-4 py-3 text-base font-medium leading-relaxed text-ink break-words">
+        <p className="leafi-tone-sage leafi-tone-card rounded-2xl border-l-4 border-l-primary px-4 py-3 text-base font-medium leading-relaxed text-ink break-words">
           {copy.alreadyInstalled}
         </p>
       ) : null}
@@ -82,12 +82,12 @@ export function PhoneUsageSection() {
       ) : null}
 
       {snapshot.installState === "ios" ? (
-        <p className="rounded-xl border-2 border-border bg-canvas px-4 py-3 text-base font-medium leading-relaxed text-ink break-words">
+        <p className="leafi-tray rounded-2xl px-4 py-3 text-base font-medium leading-relaxed text-ink break-words">
           {copy.iosInstructions}
         </p>
       ) : null}
 
-      <p className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-canvas px-4 py-3 text-base leading-relaxed text-ink break-words">
+      <p className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base leading-relaxed text-ink break-words">
         {copy.offlineVoiceNotice}
       </p>
     </section>

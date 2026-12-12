@@ -472,20 +472,20 @@ export function MyVoiceScreen() {
   const isMessageEmpty = voiceState.message.length === 0;
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-5">
+    <div className="leafi-app-shell leafi-app-shell-with-nav mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-2.5 sm:gap-4">
       <AppHeader />
 
       <main
         id={MAIN_CONTENT_ID}
         tabIndex={-1}
-        className="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-4"
+        className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-4"
       >
         <h1 className="sr-only">{dictionary.voice.pageTitle}</h1>
 
         {storageFailed ? (
           <p
             role="status"
-            className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-surface px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
+            className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
           >
             {dictionary.voice.storageUnavailable}
           </p>
@@ -503,7 +503,7 @@ export function MyVoiceScreen() {
         {editingFavoriteId !== null ? (
           <section
             aria-label={dictionary.voice.composer.editingFavoriteNotice}
-            className="flex flex-col gap-2 rounded-xl border-2 border-border border-l-4 border-l-accent bg-surface p-2.5"
+            className="leafi-tone-peach leafi-tone-card flex flex-col gap-2.5 rounded-3xl border-l-4 border-l-accent p-3.5"
           >
             <p className="text-base font-bold text-ink break-words">
               {dictionary.voice.composer.editingFavoriteNotice}
@@ -579,11 +579,11 @@ export function MyVoiceScreen() {
           onDeleteFavorite={handleRequestDeleteFavorite}
         />
 
-        <div className={statusText ? "sticky bottom-2 z-30" : "sr-only"}>
+        <div className={statusText ? "leafi-sticky-status sticky z-30" : "sr-only"}>
           <div
             className={
               statusText
-                ? "flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-primary border-l-4 bg-surface p-2.5 shadow-md"
+                ? "leafi-tone-sage leafi-tone-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border-l-4 border-l-primary p-3"
                 : undefined
             }
           >
@@ -612,7 +612,7 @@ export function MyVoiceScreen() {
         </div>
       </main>
 
-      <footer className="border-t-2 border-border pt-4 pb-2">
+      <footer className="border-t border-border-soft pt-4 pb-2">
         <p className="text-sm leading-relaxed text-ink-muted break-words">
           {dictionary.voice.attribution.prefix}
           <a

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AppHeader } from "@/components/AppHeader";
-import { BigButton } from "@/components/BigButton";
+import { PhraseArtwork } from "@/components/PhraseArtwork";
 import { PhraseDialog } from "@/components/PhraseDialog";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import {
@@ -21,6 +21,30 @@ import {
   speak,
   stopSpeaking,
 } from "@/lib/speech";
+import { PHRASE_VISUALS, SOFT_TONE_CLASSES } from "@/lib/visuals";
+
+function getPrimaryLayoutClass(index: number): string {
+  if (index === 0) {
+    return "leafi-phrase-item-wide";
+  }
+  if (index <= 3) {
+    return "leafi-phrase-item-third";
+  }
+  if (index === 4) {
+    return "leafi-phrase-item-pair";
+  }
+  return "leafi-phrase-item-tail";
+}
+
+function getExtraLayoutClass(index: number): string {
+  if (index <= 2) {
+    return "leafi-phrase-item-third";
+  }
+  if (index === 3) {
+    return "leafi-phrase-item-pair";
+  }
+  return "leafi-phrase-item-tail";
+}
 
 export function SpeakNowScreen() {
   const { locale, dictionary } = useLocale();
@@ -116,36 +140,80 @@ export function SpeakNowScreen() {
     ? dictionary.speakNow.fewerPhrases
     : `${dictionary.speakNow.morePhrases} (${EXTRA_PHRASE_IDS.length})`;
 
+  const renderPhraseCard = (
+    phraseId: PhraseId,
+    layoutClass: string,
+    isHero = false,
+  ) => {
+    const visual = PHRASE_VISUALS[phraseId];
+    const isSymbol = visual.artwork.kind === "symbol";
+
+    if (isHero) {
+      return (
+        <button
+          key={phraseId}
+          type="button"
+          onClick={(event) => handlePhraseClick(phraseId, event.currentTarget)}
+          className={[
+            layoutClass,
+            "inline-flex min-h-16 w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-3xl border-2 border-accent bg-accent px-4 py-2 text-center text-lg font-bold leading-snug text-on-accent whitespace-normal break-words leafi-button-shadow hover:bg-accent-hover active:bg-accent-hover focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:gap-2 sm:px-6 sm:py-3.5 sm:text-xl",
+          ].join(" ")}
+        >
+          <PhraseArtwork
+            phraseId={phraseId}
+            className="h-9 w-9 sm:h-12 sm:w-12"
+          />
+          <span>{dictionary.phrases[phraseId]}</span>
+        </button>
+      );
+    }
+
+    return (
+      <button
+        key={phraseId}
+        type="button"
+        onClick={(event) => handlePhraseClick(phraseId, event.currentTarget)}
+        className={[
+          layoutClass,
+          SOFT_TONE_CLASSES[visual.tone],
+          "leafi-tone-interactive inline-flex min-h-16 w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-3xl px-2.5 py-2 text-center text-[0.9375rem] font-semibold leading-tight text-ink whitespace-normal break-words focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:gap-2 sm:px-4 sm:py-3.5 sm:text-lg sm:leading-snug",
+        ].join(" ")}
+      >
+        <span
+          className={
+            isSymbol
+              ? "leafi-artwork-plate flex items-center justify-center rounded-2xl p-1 sm:p-2"
+              : "flex items-center justify-center"
+          }
+        >
+          <PhraseArtwork
+            phraseId={phraseId}
+            className="h-9 w-9 sm:h-12 sm:w-12"
+          />
+        </span>
+        <span>{dictionary.phrases[phraseId]}</span>
+      </button>
+    );
+  };
+
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-5">
+    <div className="leafi-app-shell leafi-app-shell-with-nav mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-2 sm:gap-4">
       <AppHeader />
 
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1">
         <h1 className="sr-only">{dictionary.nav.speakNow}</h1>
         <section
           aria-label={dictionary.speakNow.phrasesLabel}
-          className="flex flex-col gap-3 sm:gap-4"
+          className="flex flex-col gap-2 sm:gap-4"
         >
-          <div className="leafi-large-stack leafi-large-stack-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-            {PRIMARY_PHRASE_IDS.map((phraseId) => {
-              const isHelp = phraseId === "help";
-              return (
-                <BigButton
-                  key={phraseId}
-                  variant={isHelp ? "primary" : "secondary"}
-                  onClick={(event) =>
-                    handlePhraseClick(phraseId, event.currentTarget)
-                  }
-                  className={
-                    isHelp
-                      ? "col-span-full w-full px-3 py-2 sm:px-5 sm:py-3.5"
-                      : "w-full px-2.5 py-2 sm:px-5 sm:py-3.5"
-                  }
-                >
-                  {dictionary.phrases[phraseId]}
-                </BigButton>
-              );
-            })}
+          <div className="leafi-phrase-grid gap-2 sm:gap-3">
+            {PRIMARY_PHRASE_IDS.map((phraseId, index) =>
+              renderPhraseCard(
+                phraseId,
+                getPrimaryLayoutClass(index),
+                phraseId === "help",
+              ),
+            )}
           </div>
 
           <button
@@ -153,11 +221,12 @@ export function SpeakNowScreen() {
             aria-expanded={showAllPhrases}
             aria-controls={extraPhrasesId}
             onClick={handleToggleExtraPhrases}
-            className="inline-flex min-h-16 w-full min-w-0 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-canvas px-4 py-3 text-center text-base font-semibold leading-snug text-ink whitespace-normal break-words hover:bg-surface-hover active:bg-surface-hover focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:text-lg"
+            className="inline-flex min-h-16 w-full min-w-0 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border bg-surface px-4 py-3 text-center text-base font-semibold leading-snug text-ink whitespace-normal break-words hover:bg-surface-hover active:bg-surface-hover focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:text-lg"
           >
             <span>{toggleExtraLabel}</span>
             <svg
               aria-hidden="true"
+              focusable="false"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -179,31 +248,42 @@ export function SpeakNowScreen() {
             hidden={!showAllPhrases}
             className={
               showAllPhrases
-                ? "leafi-large-stack leafi-large-stack-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3"
+                ? "leafi-phrase-grid gap-2 sm:gap-3"
                 : "hidden"
             }
           >
             {showAllPhrases
-              ? EXTRA_PHRASE_IDS.map((phraseId) => (
-                  <BigButton
-                    key={phraseId}
-                    variant="secondary"
-                    onClick={(event) =>
-                      handlePhraseClick(phraseId, event.currentTarget)
-                    }
-                    className="w-full px-2.5 py-2 sm:px-5 sm:py-3.5"
-                  >
-                    {dictionary.phrases[phraseId]}
-                  </BigButton>
-                ))
+              ? EXTRA_PHRASE_IDS.map((phraseId, index) =>
+                  renderPhraseCard(phraseId, getExtraLayoutClass(index)),
+                )
               : null}
           </div>
         </section>
       </main>
 
-      <footer className="pt-1">
+      <footer className="flex flex-col gap-1.5 pt-2">
         <p className="text-sm leading-relaxed text-ink-muted break-words">
           {dictionary.speakNow.disclaimer}
+        </p>
+        <p className="text-sm leading-relaxed text-ink-muted break-words">
+          {dictionary.voice.attribution.prefix}
+          <a
+            href="https://mulberrysymbols.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
+          >
+            {dictionary.voice.attribution.symbolsName}
+          </a>
+          {dictionary.voice.attribution.authorSeparator}
+          <a
+            href="https://creativecommons.org/licenses/by-sa/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover"
+          >
+            {dictionary.voice.attribution.licenseName}
+          </a>
         </p>
       </footer>
 

@@ -2,12 +2,14 @@
 
 import { useEffect, useId, useRef } from "react";
 import { BigButton } from "@/components/BigButton";
+import { PhraseArtwork } from "@/components/PhraseArtwork";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import {
   PAIN_INTENSITIES,
   type PainIntensity,
   type PhraseId,
 } from "@/lib/phrases";
+import { PHRASE_VISUALS, SOFT_TONE_CLASSES } from "@/lib/visuals";
 
 export interface PhraseDialogProps {
   phraseId: PhraseId | null;
@@ -55,6 +57,9 @@ export function PhraseDialog({
     }
   };
 
+  const visual = phraseId ? PHRASE_VISUALS[phraseId] : null;
+  const isHelp = phraseId === "help";
+
   return (
     <dialog
       ref={dialogRef}
@@ -62,9 +67,33 @@ export function PhraseDialog({
       onClose={onClose}
       className="inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-canvas p-0 text-ink backdrop:bg-canvas"
     >
-      {isOpen ? (
-        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-between gap-6 px-5 py-6 sm:px-8 sm:py-8">
+      {isOpen && phraseId && visual ? (
+        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-between gap-6 px-5 pt-[max(1.5rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:px-8 sm:py-8">
           <div className="flex flex-1 flex-col items-center justify-center gap-6">
+            <div
+              className={
+                isHelp
+                  ? "flex items-center justify-center rounded-3xl border-2 border-accent bg-accent p-4 text-on-accent leafi-button-shadow"
+                  : [
+                      SOFT_TONE_CLASSES[visual.tone],
+                      "leafi-tone-card flex items-center justify-center rounded-3xl p-4 text-ink",
+                    ].join(" ")
+              }
+            >
+              <span
+                className={
+                  visual.artwork.kind === "symbol"
+                    ? "leafi-artwork-plate flex items-center justify-center rounded-2xl p-2"
+                    : "flex items-center justify-center"
+                }
+              >
+                <PhraseArtwork
+                  phraseId={phraseId}
+                  className="h-14 w-14 sm:h-16 sm:w-16"
+                />
+              </span>
+            </div>
+
             <h2
               id={headingId}
               aria-live="polite"
@@ -77,7 +106,7 @@ export function PhraseDialog({
             {speechUnavailable ? (
               <p
                 role="status"
-                className="w-full max-w-xl rounded-xl border-2 border-border border-l-4 border-l-accent bg-surface px-4 py-3 text-center text-base font-medium leading-relaxed text-ink break-words"
+                className="leafi-tone-peach leafi-tone-card w-full max-w-xl rounded-2xl border-l-4 border-l-accent px-4 py-3 text-center text-base font-medium leading-relaxed text-ink break-words"
               >
                 {dictionary.speakNow.speechUnavailable}
               </p>
@@ -97,7 +126,11 @@ export function PhraseDialog({
                       variant={isSelected ? "primary" : "secondary"}
                       aria-pressed={isSelected}
                       onClick={() => onSelectPainIntensity(intensity)}
-                      className="w-full"
+                      className={
+                        isSelected
+                          ? "w-full font-bold underline decoration-2 underline-offset-4"
+                          : "w-full"
+                      }
                     >
                       {dictionary.pain.intensities[intensity]}
                     </BigButton>

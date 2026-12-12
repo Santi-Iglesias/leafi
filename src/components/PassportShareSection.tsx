@@ -36,7 +36,7 @@ export function PassportShareSection({
   return (
     <section
       aria-labelledby={sectionHeadingId}
-      className="flex flex-col gap-4 rounded-2xl border-2 border-border bg-surface p-4 sm:p-6"
+      className="leafi-card flex flex-col gap-4 rounded-3xl p-4 sm:p-6"
     >
       <h2
         id={sectionHeadingId}
@@ -45,7 +45,7 @@ export function PassportShareSection({
         {dictionary.passport.share.heading}
       </h2>
 
-      <div className="rounded-xl border-2 border-accent border-l-[0.375rem] bg-canvas p-4">
+      <div className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-[0.375rem] border-l-accent p-4">
         <p className="text-base font-semibold leading-relaxed text-ink break-words">
           {dictionary.passport.share.warning}
         </p>
@@ -69,15 +69,15 @@ export function PassportShareSection({
       {qrTooLongError ? (
         <p
           role="alert"
-          className="rounded-xl border-2 border-accent border-l-4 bg-canvas px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
+          className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
         >
           {dictionary.passport.share.qrTooLongError}
         </p>
       ) : null}
 
       {generatedQr && generatedUrl ? (
-        <div className="flex flex-col items-center gap-4 border-t-2 border-border pt-4">
-          <div className="w-full max-w-xs rounded-2xl border-2 border-border bg-white p-2 sm:max-w-sm">
+        <div className="flex flex-col items-center gap-4 border-t border-border-soft pt-4">
+          <div className="leafi-card w-full max-w-xs rounded-3xl bg-white p-2.5 sm:max-w-sm">
             <QrCodeSvg
               qr={generatedQr}
               label={dictionary.passport.share.qrLabel}
@@ -105,14 +105,14 @@ export function PassportShareSection({
             <p
               role="status"
               aria-live="polite"
-              className="w-full rounded-xl border-2 border-primary border-l-4 bg-canvas px-4 py-3 text-base font-semibold text-ink break-words"
+              className="leafi-tone-sage leafi-tone-card w-full rounded-2xl border-l-4 border-l-primary px-4 py-3 text-base font-semibold text-ink break-words"
             >
               {dictionary.passport.share.copiedStatus}
             </p>
           ) : null}
 
           {copyState === "manual" ? (
-            <div className="flex w-full flex-col gap-2 rounded-xl border-2 border-border bg-canvas p-4">
+            <div className="leafi-tray flex w-full flex-col gap-2 rounded-2xl p-4">
               <p className="text-base font-medium text-ink break-words">
                 {dictionary.passport.share.manualCopyNotice}
               </p>
@@ -128,7 +128,7 @@ export function PassportShareSection({
                 readOnly
                 value={generatedUrl}
                 onFocus={(event) => event.currentTarget.select()}
-                className="min-h-16 w-full rounded-xl border-2 border-border bg-surface px-4 py-3 text-base text-ink focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus"
+                className="min-h-16 w-full rounded-2xl border-2 border-border bg-surface px-4 py-3 text-base text-ink focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus"
               />
             </div>
           ) : null}

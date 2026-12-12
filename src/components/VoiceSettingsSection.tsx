@@ -92,7 +92,7 @@ export function VoiceSettingsSection() {
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-w-0 flex-col gap-4 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5"
+      className="leafi-card flex min-w-0 flex-col gap-4 rounded-3xl p-4 sm:p-5"
     >
       <div className="flex flex-col gap-1">
         <h2
@@ -109,7 +109,7 @@ export function VoiceSettingsSection() {
       {speechSupported === false ? (
         <p
           role="status"
-          className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-canvas px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
+          className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
         >
           {dictionary.settings.voice.unsupported}
         </p>
@@ -129,7 +129,7 @@ export function VoiceSettingsSection() {
                 const value = event.target.value;
                 setVoiceForLocale(locale, value ? value : null);
               }}
-              className="min-h-16 w-full max-w-full rounded-xl border-2 border-border bg-canvas px-3 py-3 text-base font-medium text-ink focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:px-4 sm:text-lg"
+              className="min-h-16 w-full max-w-full rounded-2xl border-2 border-border bg-canvas px-3 py-3 text-base font-medium text-ink focus:bg-surface focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:px-4 sm:text-lg"
             >
               <option value="">
                 {dictionary.settings.voice.automaticOption}
@@ -147,7 +147,7 @@ export function VoiceSettingsSection() {
             {speechSupported === true && localeVoices.length === 0 ? (
               <p
                 role="status"
-                className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-canvas px-4 py-3 text-base leading-relaxed text-ink break-words"
+                className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base leading-relaxed text-ink break-words"
               >
                 {dictionary.settings.voice.noVoicesForLanguage}
               </p>
@@ -156,7 +156,7 @@ export function VoiceSettingsSection() {
             {isSavedVoiceMissing ? (
               <p
                 role="status"
-                className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-canvas px-4 py-3 text-base leading-relaxed text-ink break-words"
+                className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base leading-relaxed text-ink break-words"
               >
                 {dictionary.settings.voice.savedVoiceMissing}
               </p>
@@ -190,7 +190,7 @@ export function VoiceSettingsSection() {
             {testFailed ? (
               <p
                 role="alert"
-                className="rounded-xl border-2 border-accent border-l-4 bg-canvas px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
+                className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
               >
                 {dictionary.settings.voice.testFailed}
               </p>

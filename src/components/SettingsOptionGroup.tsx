@@ -33,11 +33,11 @@ export function SettingsOptionGroup<T extends string>({
             aria-pressed={isSelected}
             onClick={() => onSelect(option.value)}
             className={[
-              "inline-flex min-h-16 w-full min-w-0 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-3 py-2.5 text-center text-base leading-snug whitespace-normal break-words sm:px-4 sm:text-lg",
+              "inline-flex min-h-16 w-full min-w-0 cursor-pointer items-center justify-center gap-2 rounded-2xl px-3 py-2.5 text-center text-base leading-snug whitespace-normal break-words sm:px-4 sm:text-lg",
               "focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus",
               isSelected
-                ? "border-primary bg-primary font-bold text-on-primary underline decoration-2 underline-offset-4 hover:bg-primary-hover active:bg-primary-hover"
-                : "border-border bg-surface font-semibold text-ink hover:bg-surface-hover active:bg-surface-hover",
+                ? "border-2 border-primary bg-primary font-bold text-on-primary underline decoration-2 underline-offset-4 leafi-button-shadow hover:bg-primary-hover active:bg-primary-hover"
+                : "leafi-tray font-semibold text-ink hover:bg-surface-hover active:bg-surface-hover",
             ].join(" ")}
           >
             {isSelected ? (

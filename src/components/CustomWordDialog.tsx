@@ -73,7 +73,7 @@ export function CustomWordDialog({
       ref={dialogRef}
       aria-labelledby={isOpen ? headingId : undefined}
       onClose={onClose}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border-2 border-border bg-canvas p-0 text-ink backdrop:bg-ink/60"
+      className="leafi-card m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl p-0 text-ink backdrop:bg-ink/60"
     >
       {isOpen ? (
         <form onSubmit={handleFormSubmit} className="flex flex-col gap-5 p-5 sm:p-6">
@@ -106,7 +106,7 @@ export function CustomWordDialog({
                   onClearError();
                 }
               }}
-              className="min-h-16 w-full rounded-xl border-2 border-border bg-surface px-4 py-3 text-lg text-ink placeholder:text-ink-muted focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus"
+              className="min-h-16 w-full rounded-2xl border-2 border-border bg-canvas px-4 py-3 text-lg text-ink placeholder:text-ink-muted focus:bg-surface focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus"
             />
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
               <span>
@@ -120,7 +120,7 @@ export function CustomWordDialog({
               <p
                 id={errorId}
                 role="alert"
-                className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-surface px-3 py-2 text-base font-medium text-ink break-words"
+                className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-3.5 py-2.5 text-base font-medium text-ink break-words"
               >
                 {errorMessage}
               </p>

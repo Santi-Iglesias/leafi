@@ -88,7 +88,7 @@ export function SettingsScreen() {
         : null;
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 px-3 py-2 sm:gap-5 sm:px-6 sm:py-5">
+    <div className="leafi-app-shell leafi-app-shell-with-nav mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 sm:gap-5">
       <AppHeader />
 
       <main
@@ -112,14 +112,14 @@ export function SettingsScreen() {
         {storageFailed ? (
           <p
             role="status"
-            className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-surface px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
+            className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
           >
             {dictionary.settings.storageUnavailable}
           </p>
         ) : null}
 
         {clearStatusText ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-primary border-l-4 bg-surface p-3">
+          <div className="leafi-tone-sage leafi-tone-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border-l-4 border-l-primary p-3">
             <p
               role="status"
               aria-live="polite"
@@ -142,7 +142,7 @@ export function SettingsScreen() {
 
         <section
           aria-labelledby={textSizeHeadingId}
-          className="flex min-w-0 flex-col gap-3 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5"
+          className="leafi-card flex min-w-0 flex-col gap-3 rounded-3xl p-4 sm:p-5"
         >
           <div className="flex flex-col gap-1">
             <h2
@@ -169,7 +169,7 @@ export function SettingsScreen() {
 
         <section
           aria-labelledby={contrastHeadingId}
-          className="flex min-w-0 flex-col gap-3 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5"
+          className="leafi-card flex min-w-0 flex-col gap-3 rounded-3xl p-4 sm:p-5"
         >
           <div className="flex flex-col gap-1">
             <h2
@@ -196,7 +196,7 @@ export function SettingsScreen() {
 
         <section
           aria-labelledby={languageHeadingId}
-          className="flex min-w-0 flex-col gap-3 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5"
+          className="leafi-card flex min-w-0 flex-col gap-3 rounded-3xl p-4 sm:p-5"
         >
           <div className="flex flex-col gap-1">
             <h2
@@ -227,7 +227,7 @@ export function SettingsScreen() {
 
         <section
           aria-labelledby={clearDataHeadingId}
-          className="flex min-w-0 flex-col gap-3 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5"
+          className="leafi-card flex min-w-0 flex-col gap-3 rounded-3xl p-4 sm:p-5"
         >
           <h2
             id={clearDataHeadingId}
@@ -238,7 +238,7 @@ export function SettingsScreen() {
           <p className="text-base leading-relaxed text-ink break-words">
             {dictionary.settings.clearData.description}
           </p>
-          <p className="rounded-xl border-2 border-accent border-l-[0.375rem] bg-canvas px-4 py-3 text-base font-semibold leading-relaxed text-ink break-words">
+          <p className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-[0.375rem] border-l-accent px-4 py-3 text-base font-semibold leading-relaxed text-ink break-words">
             {dictionary.settings.clearData.sharedLinksNotice}
           </p>
           <BigButton
@@ -252,7 +252,7 @@ export function SettingsScreen() {
 
         <section
           aria-labelledby={privacyHeadingId}
-          className="flex min-w-0 flex-col gap-2 rounded-2xl border-2 border-border bg-surface p-4 sm:p-5"
+          className="leafi-card flex min-w-0 flex-col gap-2 rounded-3xl p-4 sm:p-5"
         >
           <h2
             id={privacyHeadingId}

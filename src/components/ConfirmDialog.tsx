@@ -54,11 +54,11 @@ export function ConfirmDialog({
       aria-labelledby={isOpen ? headingId : undefined}
       aria-describedby={isOpen ? descriptionId : undefined}
       onClose={onClose}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border-2 border-border bg-canvas p-0 text-ink backdrop:bg-ink/60"
+      className="leafi-card m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl p-0 text-ink backdrop:bg-ink/60"
     >
       {isOpen ? (
         <div className="flex flex-col gap-5 p-5 sm:p-6">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2.5">
             <h2
               id={headingId}
               className="text-xl font-bold leading-snug text-ink break-words sm:text-2xl"
@@ -67,7 +67,7 @@ export function ConfirmDialog({
             </h2>
             <p
               id={descriptionId}
-              className="rounded-xl border-2 border-border bg-surface px-4 py-3 text-lg font-semibold text-ink break-words"
+              className="leafi-tray rounded-2xl px-4 py-3 text-lg font-semibold text-ink break-words"
             >
               {itemPreview}
             </p>

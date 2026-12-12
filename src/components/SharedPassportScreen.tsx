@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BigButton } from "@/components/BigButton";
+import { LeafiLogo } from "@/components/LeafiLogo";
 import { PassportView } from "@/components/PassportView";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { PassportData } from "@/lib/passport";
@@ -52,11 +53,14 @@ export function SharedPassportScreen() {
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-3 py-3 sm:px-6 sm:py-5">
+    <div className="leafi-app-shell mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5">
       <header className="leafi-stable-chrome flex flex-wrap items-center justify-between gap-2">
-        <p className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-          {dictionary.app.name}
-        </p>
+        <div className="flex min-w-0 items-center gap-2">
+          <LeafiLogo className="h-8 w-8 sm:h-9 sm:w-9" />
+          <p className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+            {dictionary.app.name}
+          </p>
+        </div>
         <BigButton
           variant="secondary"
           onClick={toggleLocale}
@@ -73,7 +77,7 @@ export function SharedPassportScreen() {
         className="flex flex-1 flex-col gap-4"
       >
         {state.status === "reading" ? (
-          <p className="rounded-2xl border-2 border-border bg-surface p-5 text-lg font-medium text-ink-muted">
+          <p className="leafi-card rounded-3xl p-5 text-lg font-medium text-ink-muted">
             {dictionary.passport.shared.reading}
           </p>
         ) : state.status === "ready" ? (
@@ -81,7 +85,7 @@ export function SharedPassportScreen() {
         ) : (
           <section
             role="alert"
-            className="flex flex-col gap-3 rounded-2xl border-2 border-accent border-l-[0.5rem] bg-surface p-5 sm:p-6"
+            className="leafi-tone-peach leafi-tone-card flex flex-col gap-3 rounded-3xl border-2 border-accent border-l-[0.5rem] p-5 sm:p-6"
           >
             <h1 className="text-2xl font-bold leading-snug text-ink break-words sm:text-3xl">
               {dictionary.passport.shared.errorHeading}
@@ -93,10 +97,10 @@ export function SharedPassportScreen() {
         )}
       </main>
 
-      <footer className="border-t-2 border-border pt-4 pb-2">
+      <footer className="border-t border-border-soft pt-4 pb-2">
         <Link
           href="/pasaporte"
-          className="inline-flex min-h-16 w-full items-center justify-center rounded-xl border-2 border-border bg-surface px-5 py-3 text-center text-base font-semibold leading-snug text-ink whitespace-normal break-words hover:bg-surface-hover active:bg-surface-hover focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:text-lg"
+          className="leafi-card inline-flex min-h-16 w-full items-center justify-center rounded-2xl px-5 py-3 text-center text-base font-semibold leading-snug text-ink whitespace-normal break-words hover:bg-surface-hover active:bg-surface-hover focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus sm:text-lg"
         >
           {dictionary.passport.shared.createMine}
         </Link>

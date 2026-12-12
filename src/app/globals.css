@@ -1,17 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --color-leafi-bg: #faf8f3;
+  --color-leafi-bg: #f6f4ee;
   --color-leafi-surface: #ffffff;
-  --color-leafi-surface-hover: #efece4;
+  --color-leafi-surface-hover: #efeae0;
+  --color-leafi-surface-muted: #f2efe7;
   --color-leafi-text: #16261f;
   --color-leafi-text-muted: #3b4d45;
   --color-leafi-primary: #14573f;
   --color-leafi-primary-hover: #0f4330;
+  --color-leafi-primary-soft: #e4f2eb;
+  --color-leafi-primary-border: #5e8c76;
   --color-leafi-on-primary: #ffffff;
-  --color-leafi-accent: #8a4b08;
+  --color-leafi-accent: #9a3f1b;
+  --color-leafi-accent-hover: #7e3214;
+  --color-leafi-accent-soft: #fdece2;
+  --color-leafi-accent-border: #b56645;
+  --color-leafi-on-accent: #ffffff;
   --color-leafi-border: #6b7a72;
-  --color-leafi-focus: #8a4b08;
+  --color-leafi-border-soft: #85928b;
+  --color-leafi-focus: #9a3f1b;
+
+  /* Soft categorical tones with >= 11:1 ink contrast and >= 3.4:1 border contrast on canvas. */
+  --color-tone-sage-bg: #e7f3ec;
+  --color-tone-sage-hover: #d8ebe0;
+  --color-tone-sage-border: #5e8c76;
+
+  --color-tone-peach-bg: #fdece2;
+  --color-tone-peach-hover: #f8dac9;
+  --color-tone-peach-border: #b56645;
+
+  --color-tone-sky-bg: #e7f2fa;
+  --color-tone-sky-hover: #d5e7f5;
+  --color-tone-sky-border: #5781a1;
+
+  --color-tone-butter-bg: #fbf3dc;
+  --color-tone-butter-hover: #f4e6bf;
+  --color-tone-butter-border: #997c36;
+
+  --color-tone-lavender-bg: #f0ecfa;
+  --color-tone-lavender-hover: #e2daf5;
+  --color-tone-lavender-border: #7768a1;
+
+  --color-tone-rose-bg: #fceae9;
+  --color-tone-rose-hover: #f6d7d5;
+  --color-tone-rose-border: #b3605d;
+
+  --color-tone-mint-bg: #e5f4f2;
+  --color-tone-mint-hover: #d2eae7;
+  --color-tone-mint-border: #4e8a83;
+
+  --color-tone-sand-bg: #f4efe6;
+  --color-tone-sand-hover: #e9e1d3;
+  --color-tone-sand-border: #7e7260;
+
+  --shadow-leafi-card: 0 2px 10px rgba(22, 38, 31, 0.06), 0 1px 2px rgba(22, 38, 31, 0.05);
+  --shadow-leafi-button: 0 2px 6px rgba(22, 38, 31, 0.07);
+  --shadow-leafi-nav: 0 -4px 18px rgba(22, 38, 31, 0.08);
+  --shadow-leafi-bar: 0 4px 14px rgba(22, 38, 31, 0.06);
+  --leafi-card-border-width: 1.5px;
 }
 
 html[data-text-size="large"] {
@@ -26,27 +73,81 @@ html[data-contrast="high"] {
   --color-leafi-bg: #ffffff;
   --color-leafi-surface: #ffffff;
   --color-leafi-surface-hover: #e6e6e6;
+  --color-leafi-surface-muted: #ffffff;
   --color-leafi-text: #000000;
   --color-leafi-text-muted: #1a1a1a;
   --color-leafi-primary: #000000;
   --color-leafi-primary-hover: #1f1f1f;
+  --color-leafi-primary-soft: #ffffff;
+  --color-leafi-primary-border: #000000;
   --color-leafi-on-primary: #ffffff;
-  --color-leafi-accent: #5c3000;
+  --color-leafi-accent: #000000;
+  --color-leafi-accent-hover: #1f1f1f;
+  --color-leafi-accent-soft: #ffffff;
+  --color-leafi-accent-border: #000000;
+  --color-leafi-on-accent: #ffffff;
   --color-leafi-border: #000000;
+  --color-leafi-border-soft: #000000;
   --color-leafi-focus: #000000;
+
+  --color-tone-sage-bg: #ffffff;
+  --color-tone-sage-hover: #e6e6e6;
+  --color-tone-sage-border: #000000;
+
+  --color-tone-peach-bg: #ffffff;
+  --color-tone-peach-hover: #e6e6e6;
+  --color-tone-peach-border: #000000;
+
+  --color-tone-sky-bg: #ffffff;
+  --color-tone-sky-hover: #e6e6e6;
+  --color-tone-sky-border: #000000;
+
+  --color-tone-butter-bg: #ffffff;
+  --color-tone-butter-hover: #e6e6e6;
+  --color-tone-butter-border: #000000;
+
+  --color-tone-lavender-bg: #ffffff;
+  --color-tone-lavender-hover: #e6e6e6;
+  --color-tone-lavender-border: #000000;
+
+  --color-tone-rose-bg: #ffffff;
+  --color-tone-rose-hover: #e6e6e6;
+  --color-tone-rose-border: #000000;
+
+  --color-tone-mint-bg: #ffffff;
+  --color-tone-mint-hover: #e6e6e6;
+  --color-tone-mint-border: #000000;
+
+  --color-tone-sand-bg: #ffffff;
+  --color-tone-sand-hover: #e6e6e6;
+  --color-tone-sand-border: #000000;
+
+  --shadow-leafi-card: none;
+  --shadow-leafi-button: none;
+  --shadow-leafi-nav: none;
+  --shadow-leafi-bar: none;
+  --leafi-card-border-width: 2px;
 }
 
 @theme inline {
   --color-canvas: var(--color-leafi-bg);
   --color-surface: var(--color-leafi-surface);
   --color-surface-hover: var(--color-leafi-surface-hover);
+  --color-surface-muted: var(--color-leafi-surface-muted);
   --color-ink: var(--color-leafi-text);
   --color-ink-muted: var(--color-leafi-text-muted);
   --color-primary: var(--color-leafi-primary);
   --color-primary-hover: var(--color-leafi-primary-hover);
+  --color-primary-soft: var(--color-leafi-primary-soft);
+  --color-primary-border: var(--color-leafi-primary-border);
   --color-on-primary: var(--color-leafi-on-primary);
   --color-accent: var(--color-leafi-accent);
+  --color-accent-hover: var(--color-leafi-accent-hover);
+  --color-accent-soft: var(--color-leafi-accent-soft);
+  --color-accent-border: var(--color-leafi-accent-border);
+  --color-on-accent: var(--color-leafi-on-accent);
   --color-border: var(--color-leafi-border);
+  --color-border-soft: var(--color-leafi-border-soft);
   --color-focus: var(--color-leafi-focus);
 
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -86,6 +187,225 @@ html[data-contrast="high"] button:disabled {
   border-style: dashed;
 }
 
+@layer components {
+  .leafi-card {
+    border-width: var(--leafi-card-border-width);
+    border-style: solid;
+    border-color: var(--color-leafi-border-soft);
+    background-color: var(--color-leafi-surface);
+    box-shadow: var(--shadow-leafi-card);
+  }
+
+  .leafi-tray {
+    border-width: var(--leafi-card-border-width);
+    border-style: solid;
+    border-color: var(--color-leafi-border-soft);
+    background-color: var(--color-leafi-bg);
+  }
+
+  .leafi-button-shadow {
+    box-shadow: var(--shadow-leafi-button);
+  }
+
+  .leafi-bar-shadow {
+    box-shadow: var(--shadow-leafi-bar);
+  }
+
+  .leafi-tone-sage {
+    --tone-bg: var(--color-tone-sage-bg);
+    --tone-hover: var(--color-tone-sage-hover);
+    --tone-border: var(--color-tone-sage-border);
+  }
+
+  .leafi-tone-peach {
+    --tone-bg: var(--color-tone-peach-bg);
+    --tone-hover: var(--color-tone-peach-hover);
+    --tone-border: var(--color-tone-peach-border);
+  }
+
+  .leafi-tone-sky {
+    --tone-bg: var(--color-tone-sky-bg);
+    --tone-hover: var(--color-tone-sky-hover);
+    --tone-border: var(--color-tone-sky-border);
+  }
+
+  .leafi-tone-butter {
+    --tone-bg: var(--color-tone-butter-bg);
+    --tone-hover: var(--color-tone-butter-hover);
+    --tone-border: var(--color-tone-butter-border);
+  }
+
+  .leafi-tone-lavender {
+    --tone-bg: var(--color-tone-lavender-bg);
+    --tone-hover: var(--color-tone-lavender-hover);
+    --tone-border: var(--color-tone-lavender-border);
+  }
+
+  .leafi-tone-rose {
+    --tone-bg: var(--color-tone-rose-bg);
+    --tone-hover: var(--color-tone-rose-hover);
+    --tone-border: var(--color-tone-rose-border);
+  }
+
+  .leafi-tone-mint {
+    --tone-bg: var(--color-tone-mint-bg);
+    --tone-hover: var(--color-tone-mint-hover);
+    --tone-border: var(--color-tone-mint-border);
+  }
+
+  .leafi-tone-sand {
+    --tone-bg: var(--color-tone-sand-bg);
+    --tone-hover: var(--color-tone-sand-hover);
+    --tone-border: var(--color-tone-sand-border);
+  }
+
+  .leafi-tone-card {
+    border-width: var(--leafi-card-border-width);
+    border-style: solid;
+    border-color: var(--tone-border);
+    background-color: var(--tone-bg);
+    box-shadow: var(--shadow-leafi-card);
+  }
+
+  .leafi-tone-interactive {
+    border-width: var(--leafi-card-border-width);
+    border-style: solid;
+    border-color: var(--tone-border);
+    background-color: var(--tone-bg);
+    box-shadow: var(--shadow-leafi-card);
+  }
+
+  .leafi-tone-interactive:hover,
+  .leafi-tone-interactive:active {
+    background-color: var(--tone-hover);
+  }
+
+  .leafi-word-card {
+    border-width: var(--leafi-card-border-width);
+    border-style: solid;
+    border-color: var(--tone-border);
+    background-color: var(--color-leafi-surface);
+    box-shadow: var(--shadow-leafi-card);
+  }
+
+  .leafi-word-card:hover,
+  .leafi-word-card:active {
+    background-color: var(--tone-hover);
+  }
+
+  .leafi-artwork-plate {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+
+  .leafi-word-plate {
+    background-color: var(--tone-bg);
+  }
+}
+
+html[data-contrast="high"] .leafi-artwork-plate {
+  background-color: #ffffff;
+}
+
+html[data-contrast="high"] .leafi-word-plate {
+  background-color: transparent;
+}
+
+.leafi-app-shell {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 40rem) {
+  .leafi-app-shell {
+    padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.leafi-sticky-status {
+  bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Fix primary navigation to the bottom on portrait phones only when there is enough height
+   and text size is not at 150%, so content and the My voice message bar remain unobstructed. */
+@media (max-width: 39.999rem) and (min-height: 34rem) {
+  html:not([data-text-size="large"]):not([data-text-size="xlarge"]) {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html:not([data-text-size="large"]):not([data-text-size="xlarge"])
+    .leafi-app-shell-with-nav {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html:not([data-text-size="large"]):not([data-text-size="xlarge"])
+    .leafi-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background-color: var(--color-leafi-surface);
+    border-top: var(--leafi-card-border-width) solid
+      var(--color-leafi-border-soft);
+    box-shadow: var(--shadow-leafi-nav);
+    padding-top: 0.375rem;
+    padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  }
+
+  html:not([data-text-size="large"]):not([data-text-size="xlarge"])
+    .leafi-bottom-nav-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  html:not([data-text-size="large"]):not([data-text-size="xlarge"])
+    .leafi-sticky-status {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 39.999rem) and (min-height: 42rem) {
+  html[data-text-size="large"] {
+    scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-text-size="large"] .leafi-app-shell-with-nav {
+    padding-bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-text-size="large"] .leafi-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background-color: var(--color-leafi-surface);
+    border-top: var(--leafi-card-border-width) solid
+      var(--color-leafi-border-soft);
+    box-shadow: var(--shadow-leafi-nav);
+    padding-top: 0.375rem;
+    padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  }
+
+  html[data-text-size="large"] .leafi-bottom-nav-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  html[data-text-size="large"] .leafi-sticky-status {
+    bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Collapse dense multi-column grids on narrow screens when text size is enlarged so 320px viewports never scroll horizontally. */
 html[data-text-size="large"] .leafi-large-stack,
 html[data-text-size="xlarge"] .leafi-large-stack {
@@ -103,6 +423,79 @@ html[data-text-size="xlarge"] .leafi-large-stack {
   html[data-text-size="large"] .leafi-large-stack-3,
   html[data-text-size="xlarge"] .leafi-large-stack-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Hole-free phrase grids: 2 cols on mobile, 6-col balanced rows on tablet+, single column on narrow enlarged text. */
+.leafi-phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.leafi-phrase-item-wide {
+  grid-column: 1 / -1;
+}
+
+.leafi-phrase-item-half {
+  grid-column: span 1;
+}
+
+.leafi-phrase-item-tail {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+  .leafi-phrase-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .leafi-phrase-item-wide {
+    grid-column: 1 / -1;
+  }
+
+  .leafi-phrase-item-third {
+    grid-column: span 2;
+  }
+
+  .leafi-phrase-item-pair {
+    grid-column: span 3;
+  }
+
+  .leafi-phrase-item-tail {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 39.999rem) {
+  html[data-text-size="large"] .leafi-phrase-grid,
+  html[data-text-size="xlarge"] .leafi-phrase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-text-size="large"] .leafi-phrase-grid > *,
+  html[data-text-size="xlarge"] .leafi-phrase-grid > * {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  html[data-text-size="large"] .leafi-phrase-grid,
+  html[data-text-size="xlarge"] .leafi-phrase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-text-size="large"] .leafi-phrase-item-wide,
+  html[data-text-size="xlarge"] .leafi-phrase-item-wide,
+  html[data-text-size="large"] .leafi-phrase-item-tail,
+  html[data-text-size="xlarge"] .leafi-phrase-item-tail {
+    grid-column: 1 / -1;
+  }
+
+  html[data-text-size="large"] .leafi-phrase-item-third,
+  html[data-text-size="xlarge"] .leafi-phrase-item-third,
+  html[data-text-size="large"] .leafi-phrase-item-pair,
+  html[data-text-size="xlarge"] .leafi-phrase-item-pair {
+    grid-column: span 1;
   }
 }
 
@@ -145,8 +538,8 @@ html[data-text-size="xlarge"] .leafi-stable-chrome {
 
 .leafi-skip-link:focus {
   position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
+  top: max(0.5rem, env(safe-area-inset-top, 0px));
+  left: max(0.5rem, env(safe-area-inset-left, 0px));
   z-index: 50;
   display: inline-flex;
   align-items: center;

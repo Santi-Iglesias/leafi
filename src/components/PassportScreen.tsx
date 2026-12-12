@@ -172,7 +172,7 @@ export function PassportScreen() {
   const hasContent = hasAnyPassportContent(passport);
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 px-3 py-2 sm:gap-5 sm:px-6 sm:py-5">
+    <div className="leafi-app-shell leafi-app-shell-with-nav mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 sm:gap-5">
       <AppHeader />
 
       <main
@@ -193,21 +193,21 @@ export function PassportScreen() {
           </p>
         </div>
 
-        <p className="rounded-xl border-2 border-accent border-l-[0.375rem] bg-surface px-4 py-3 text-base font-semibold leading-relaxed text-ink break-words">
+        <p className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-[0.375rem] border-l-accent px-4 py-3.5 text-base font-semibold leading-relaxed text-ink break-words">
           {dictionary.passport.privacyNotice}
         </p>
 
         {storageFailed ? (
           <p
             role="status"
-            className="rounded-xl border-2 border-border border-l-4 border-l-accent bg-surface px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
+            className="leafi-tone-peach leafi-tone-card rounded-2xl border-l-4 border-l-accent px-4 py-3 text-base font-medium leading-relaxed text-ink break-words"
           >
             {dictionary.passport.storageUnavailable}
           </p>
         ) : null}
 
         {clearedStatusVisible ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-primary border-l-4 bg-surface p-3">
+          <div className="leafi-tone-sage leafi-tone-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border-l-4 border-l-primary p-3">
             <p
               role="status"
               aria-live="polite"
@@ -253,7 +253,7 @@ export function PassportScreen() {
 
         <section
           aria-labelledby={previewHeadingId}
-          className="flex flex-col gap-3 rounded-2xl border-2 border-border bg-canvas p-4 sm:p-5"
+          className="leafi-tray flex flex-col gap-3.5 rounded-3xl p-4 sm:p-5"
         >
           <h2
             id={previewHeadingId}
@@ -265,7 +265,7 @@ export function PassportScreen() {
           {hasContent ? (
             <PassportView passport={passport} headingLevel="h3" />
           ) : (
-            <p className="rounded-xl border-2 border-border bg-surface p-4 text-base leading-relaxed text-ink-muted break-words">
+            <p className="leafi-card rounded-2xl p-4 text-base leading-relaxed text-ink-muted break-words">
               {dictionary.passport.preview.empty}
             </p>
           )}

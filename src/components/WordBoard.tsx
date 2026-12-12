@@ -1,10 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { BasicsWordIcon, CategoryIcon } from "@/components/AppIcons";
 import { BigButton } from "@/components/BigButton";
 import { SymbolImage } from "@/components/SymbolImage";
 import { scrollChildIntoHorizontalView } from "@/lib/horizontalScroll";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import {
+  CATEGORY_VISUALS,
+  isBasicsWordId,
+  SOFT_TONE_CLASSES,
+} from "@/lib/visuals";
 import {
   CATEGORY_IDS,
   getSymbolSrc,
@@ -46,6 +52,8 @@ export function WordBoard({
 
   const builtinWords =
     selectedCategory === "own" ? [] : getWordsByCategory(selectedCategory);
+  const selectedToneClass =
+    SOFT_TONE_CLASSES[CATEGORY_VISUALS[selectedCategory].tone];
 
   useEffect(() => {
     const container = categoriesRef.current;
@@ -63,7 +71,7 @@ export function WordBoard({
   };
 
   return (
-    <div className="flex min-w-0 flex-col gap-2 sm:gap-3">
+    <div className="flex min-w-0 flex-col gap-2.5 sm:gap-3.5">
       <div
         ref={categoriesRef}
         role="group"
@@ -72,6 +80,9 @@ export function WordBoard({
       >
         {CATEGORY_IDS.map((categoryId) => {
           const isSelected = selectedCategory === categoryId;
+          const visual = CATEGORY_VISUALS[categoryId];
+          const toneClass = SOFT_TONE_CLASSES[visual.tone];
+
           return (
             <button
               key={categoryId}
@@ -83,14 +94,42 @@ export function WordBoard({
               onClick={() => onSelectCategory(categoryId)}
               onFocus={(event) => handleCategoryFocus(event.currentTarget)}
               className={[
-                "inline-flex min-h-16 min-w-[8rem] shrink-0 cursor-pointer items-center justify-center rounded-xl border-2 px-4 py-2 text-center text-base leading-snug whitespace-nowrap sm:text-lg",
+                toneClass,
+                "inline-flex min-h-16 min-w-[8rem] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl px-3.5 py-2 text-center text-base leading-snug whitespace-nowrap sm:px-4 sm:text-lg",
                 "focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus",
                 isSelected
-                  ? "border-primary bg-primary font-bold text-on-primary underline decoration-2 underline-offset-4 hover:bg-primary-hover active:bg-primary-hover"
-                  : "border-border bg-surface font-semibold text-ink hover:bg-surface-hover active:bg-surface-hover",
+                  ? "border-2 border-primary bg-primary font-bold text-on-primary leafi-button-shadow hover:bg-primary-hover active:bg-primary-hover"
+                  : "leafi-tone-interactive font-semibold text-ink",
               ].join(" ")}
             >
-              {dictionary.voice.categories[categoryId]}
+              {visual.artwork.kind === "symbol" ? (
+                <span className="leafi-artwork-plate flex h-9 w-9 shrink-0 items-center justify-center rounded-xl p-1">
+                  <SymbolImage
+                    key={visual.artwork.symbolId}
+                    src={getSymbolSrc(visual.artwork.symbolId)}
+                    className="h-7 w-7 object-contain"
+                  />
+                </span>
+              ) : (
+                <span
+                  className={
+                    isSelected
+                      ? "flex h-7 w-7 shrink-0 items-center justify-center"
+                      : "leafi-artwork-plate flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-ink"
+                  }
+                >
+                  <CategoryIcon id={visual.artwork.iconId} className="h-5 w-5" />
+                </span>
+              )}
+              <span
+                className={
+                  isSelected
+                    ? "underline decoration-2 underline-offset-4"
+                    : undefined
+                }
+              >
+                {dictionary.voice.categories[categoryId]}
+              </span>
             </button>
           );
         })}
@@ -112,7 +151,7 @@ export function WordBoard({
             </div>
 
             {customWords.length === 0 ? (
-              <p className="rounded-xl border-2 border-border bg-surface p-4 text-base leading-relaxed text-ink-muted break-words">
+              <p className="leafi-card rounded-3xl p-5 text-base leading-relaxed text-ink-muted break-words">
                 {dictionary.voice.customWords.empty}
               </p>
             ) : (
@@ -120,13 +159,13 @@ export function WordBoard({
                 {customWords.map((word) => (
                   <li
                     key={word.id}
-                    className="flex flex-col gap-2 rounded-xl border-2 border-border bg-surface p-2.5"
+                    className="leafi-card flex flex-col gap-2.5 rounded-3xl p-3"
                   >
                     <BigButton
                       variant="secondary"
                       onClick={() => onAddCustomWordToMessage(word.text)}
                       aria-label={`${dictionary.voice.customWords.addPrefix} ${word.text}`}
-                      className="w-full"
+                      className="leafi-tone-sand leafi-tone-interactive w-full"
                     >
                       {word.text}
                     </BigButton>
@@ -158,7 +197,12 @@ export function WordBoard({
             )}
           </div>
         ) : (
-          <div className="leafi-large-stack leafi-large-stack-3 grid grid-cols-1 gap-2.5 min-[20rem]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
+          <div
+            className={[
+              selectedToneClass,
+              "leafi-large-stack leafi-large-stack-3 grid grid-cols-1 gap-2.5 min-[20rem]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4",
+            ].join(" ")}
+          >
             {builtinWords.map((word) => {
               const label = dictionary.voice.words[word.id];
               const hasSymbol = word.symbolId !== null;
@@ -168,18 +212,25 @@ export function WordBoard({
                   type="button"
                   onClick={() => onAddBuiltinWord(word.id)}
                   className={[
-                    "inline-flex w-full min-w-0 cursor-pointer items-center justify-center rounded-xl border-2 border-border bg-surface text-center text-base font-semibold leading-snug text-ink whitespace-normal break-words hover:bg-surface-hover active:bg-surface-hover sm:text-lg",
+                    "inline-flex w-full min-w-0 cursor-pointer flex-col items-center justify-center rounded-3xl text-center text-base font-semibold leading-snug text-ink whitespace-normal break-words sm:text-lg",
                     "focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus",
                     hasSymbol
-                      ? "min-h-28 flex-col gap-2 px-3 py-3"
-                      : "min-h-16 px-3 py-2",
+                      ? "leafi-word-card min-h-32 gap-2 px-3 py-3"
+                      : "leafi-tone-interactive min-h-24 gap-1.5 px-3 py-3",
                   ].join(" ")}
                 >
                   {word.symbolId ? (
-                    <SymbolImage
-                      key={word.symbolId}
-                      src={getSymbolSrc(word.symbolId)}
-                      className="h-14 w-14 shrink-0 object-contain"
+                    <span className="leafi-word-plate flex items-center justify-center rounded-2xl p-2">
+                      <SymbolImage
+                        key={word.symbolId}
+                        src={getSymbolSrc(word.symbolId)}
+                        className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
+                      />
+                    </span>
+                  ) : isBasicsWordId(word.id) ? (
+                    <BasicsWordIcon
+                      id={word.id}
+                      className="h-7 w-7 text-primary sm:h-8 sm:w-8"
                     />
                   ) : null}
                   <span>{label}</span>

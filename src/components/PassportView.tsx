@@ -26,7 +26,7 @@ export function PassportView({
 
   return (
     <article className="flex flex-col gap-4">
-      <div className="rounded-2xl border-2 border-primary bg-surface p-5 sm:p-6">
+      <div className="leafi-tone-sage leafi-tone-card rounded-3xl border-2 border-primary p-5 sm:p-6">
         {normalized.name ? (
           <>
             <p className="text-sm font-semibold text-ink-muted sm:text-base">
@@ -44,7 +44,7 @@ export function PassportView({
       </div>
 
       {normalized.avoid ? (
-        <section className="rounded-2xl border-2 border-accent border-l-[0.5rem] bg-surface p-5 sm:p-6">
+        <section className="leafi-tone-peach leafi-tone-card rounded-3xl border-2 border-accent border-l-[0.5rem] p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-2">
             <svg
               aria-hidden="true"
@@ -61,7 +61,7 @@ export function PassportView({
               <line x1="12" y1="10" x2="12" y2="14" />
               <circle cx="12" cy="17.5" r="0.75" fill="currentColor" />
             </svg>
-            <span className="inline-block rounded-md border-2 border-accent px-2 py-0.5 text-sm font-bold text-accent">
+            <span className="inline-block rounded-lg border-2 border-accent bg-surface px-2.5 py-0.5 text-sm font-bold text-accent">
               {dictionary.passport.view.avoidBadge}
             </span>
             <SectionHeadingTag className="text-lg font-bold leading-snug text-ink break-words sm:text-xl">
@@ -75,7 +75,7 @@ export function PassportView({
       ) : null}
 
       {normalized.prefer ? (
-        <section className="rounded-2xl border-2 border-border bg-surface p-5 sm:p-6">
+        <section className="leafi-card rounded-3xl p-5 sm:p-6">
           <SectionHeadingTag className="text-base font-bold leading-snug text-primary break-words sm:text-lg">
             {dictionary.passport.fields.prefer.label}
           </SectionHeadingTag>
@@ -86,7 +86,7 @@ export function PassportView({
       ) : null}
 
       {normalized.helps ? (
-        <section className="rounded-2xl border-2 border-border bg-surface p-5 sm:p-6">
+        <section className="leafi-card rounded-3xl p-5 sm:p-6">
           <SectionHeadingTag className="text-base font-bold leading-snug text-primary break-words sm:text-lg">
             {dictionary.passport.fields.helps.label}
           </SectionHeadingTag>
@@ -97,7 +97,7 @@ export function PassportView({
       ) : null}
 
       {showSignals ? (
-        <section className="rounded-2xl border-2 border-border bg-surface p-5 sm:p-6">
+        <section className="leafi-card rounded-3xl p-5 sm:p-6">
           <SectionHeadingTag className="text-base font-bold leading-snug text-primary break-words sm:text-lg">
             {dictionary.passport.view.signalsHeading}
           </SectionHeadingTag>
@@ -110,7 +110,7 @@ export function PassportView({
               return (
                 <div
                   key={field}
-                  className="rounded-xl border-2 border-border bg-canvas p-3.5"
+                  className="leafi-tray rounded-2xl p-3.5"
                 >
                   <dt className="text-sm font-bold text-primary break-words sm:text-base">
                     {dictionary.passport.view.signalLabels[field]}
@@ -126,7 +126,7 @@ export function PassportView({
       ) : null}
 
       {normalized.note ? (
-        <section className="rounded-2xl border-2 border-border bg-surface p-5 sm:p-6">
+        <section className="leafi-card rounded-3xl p-5 sm:p-6">
           <SectionHeadingTag className="text-base font-bold leading-snug text-primary break-words sm:text-lg">
             {dictionary.passport.fields.note.label}
           </SectionHeadingTag>
