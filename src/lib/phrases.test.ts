@@ -1,21 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { buildPainPhrase, getPhraseText, PHRASE_IDS } from "@/lib/phrases";
+import {
+  buildPainPhrase,
+  EXTRA_PHRASE_IDS,
+  getPhraseText,
+  PHRASE_IDS,
+  PRIMARY_PHRASE_IDS,
+} from "@/lib/phrases";
 
 describe("PHRASE_IDS", () => {
-  it("contains all 11 phrases in the required order starting with help", () => {
-    expect(PHRASE_IDS).toEqual([
+  it("splits the 11 phrases into 6 primary and 5 extra without overlap", () => {
+    expect(PRIMARY_PHRASE_IDS).toEqual([
       "help",
       "pain",
-      "cold",
-      "hot",
-      "thirsty",
       "bathroom",
-      "uncomfortable",
-      "rest",
+      "thirsty",
       "notUnderstood",
       "moreTime",
+    ]);
+    expect(EXTRA_PHRASE_IDS).toEqual([
+      "cold",
+      "hot",
+      "uncomfortable",
+      "rest",
       "question",
     ]);
+    expect(PHRASE_IDS).toEqual([...PRIMARY_PHRASE_IDS, ...EXTRA_PHRASE_IDS]);
+    expect(new Set(PHRASE_IDS).size).toBe(11);
   });
 });
 

@@ -38,6 +38,7 @@ describe("settingsStorage", () => {
         es: "com.apple.voice.es-AR",
         en: "Google US English",
       },
+      showAllPhrases: true,
     };
 
     expect(saveSettings(settings, storage)).toEqual({ ok: true });
@@ -105,6 +106,7 @@ describe("settingsStorage", () => {
           es: "Elena",
           en: null,
         },
+        showAllPhrases: false,
       },
       recovered: true,
     });
@@ -130,6 +132,7 @@ describe("settingsStorage", () => {
           es: null,
           en: null,
         },
+        showAllPhrases: false,
       },
       recovered: true,
     });
@@ -151,6 +154,68 @@ describe("settingsStorage", () => {
 
     expect(parseStoredSettings(raw)).toEqual({
       settings: createDefaultSettings(),
+      recovered: true,
+    });
+  });
+
+  it("keeps previously saved v1 settings without showAllPhrases valid and intact", () => {
+    const raw = JSON.stringify({
+      version: SETTINGS_STORAGE_VERSION,
+      data: {
+        textSize: "large",
+        highContrast: true,
+        speechRate: "fast",
+        voiceByLocale: {
+          es: "com.apple.voice.es-AR",
+          en: null,
+        },
+      },
+    });
+
+    const storage = createMemoryStorage({ [SETTINGS_STORAGE_KEY]: raw });
+
+    expect(loadSettings(storage)).toEqual({
+      settings: {
+        textSize: "large",
+        highContrast: true,
+        speechRate: "fast",
+        voiceByLocale: {
+          es: "com.apple.voice.es-AR",
+          en: null,
+        },
+        showAllPhrases: false,
+      },
+      ok: true,
+      recovered: false,
+    });
+  });
+
+  it("recovers safely when showAllPhrases has an invalid type", () => {
+    const raw = JSON.stringify({
+      version: SETTINGS_STORAGE_VERSION,
+      data: {
+        textSize: "large",
+        highContrast: false,
+        speechRate: "normal",
+        voiceByLocale: {
+          es: null,
+          en: null,
+        },
+        showAllPhrases: "yes",
+      },
+    });
+
+    expect(parseStoredSettings(raw)).toEqual({
+      settings: {
+        textSize: "large",
+        highContrast: false,
+        speechRate: "normal",
+        voiceByLocale: {
+          es: null,
+          en: null,
+        },
+        showAllPhrases: false,
+      },
       recovered: true,
     });
   });

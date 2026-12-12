@@ -109,6 +109,14 @@ export function parseStoredSettings(raw: string): {
     }
   }
 
+  if (data.showAllPhrases !== undefined) {
+    if (typeof data.showAllPhrases === "boolean") {
+      settings.showAllPhrases = data.showAllPhrases;
+    } else {
+      recovered = true;
+    }
+  }
+
   return { settings, recovered };
 }
 
@@ -192,6 +200,7 @@ export function saveSettings(
       es: normalizeVoiceId(settings.voiceByLocale.es),
       en: normalizeVoiceId(settings.voiceByLocale.en),
     },
+    showAllPhrases: Boolean(settings.showAllPhrases),
   };
 
   const payload: StoredSettingsPayloadV1 = {
@@ -207,11 +216,11 @@ export function saveSettings(
   }
 }
 
-// Inline script run before first paint to avoid theme or text-size flicker on load.
+// Inline script run before first paint to avoid theme, text-size, or lang flicker on load.
 export function getSettingsInitScript(): string {
   const settingsKey = JSON.stringify(SETTINGS_STORAGE_KEY);
   const localeKey = JSON.stringify(LOCALE_STORAGE_KEY);
   const version = String(SETTINGS_STORAGE_VERSION);
 
-  return `(function(){try{var d=document.documentElement;var s=window.localStorage.getItem(${settingsKey});if(s){var p=JSON.parse(s);if(p&&p.version===${version}&&p.data&&typeof p.data==="object"){if(p.data.textSize==="large"||p.data.textSize==="xlarge"){d.dataset.textSize=p.data.textSize;}if(p.data.highContrast===true){d.dataset.contrast="high";}}}var l=window.localStorage.getItem(${localeKey});if(l==="es"||l==="en"){d.lang=l;}}catch(e){}})();`;
+  return `(function(){try{var d=document.documentElement;var l=null;try{var s=window.localStorage.getItem(${settingsKey});if(s){var p=JSON.parse(s);if(p&&p.version===${version}&&p.data&&typeof p.data==="object"){if(p.data.textSize==="large"||p.data.textSize==="xlarge"){d.dataset.textSize=p.data.textSize;}if(p.data.highContrast===true){d.dataset.contrast="high";}}}l=window.localStorage.getItem(${localeKey});}catch(e){}if(l!=="es"&&l!=="en"){l="en";var langs=navigator.languages&&navigator.languages.length?navigator.languages:(navigator.language?[navigator.language]:[]);for(var i=0;i<langs.length;i++){var tag=String(langs[i]||"").trim().replace(/_/g,"-").toLowerCase().split("-")[0];if(tag==="es"||tag==="en"){l=tag;break;}}}d.lang=l;}catch(e){}})();`;
 }

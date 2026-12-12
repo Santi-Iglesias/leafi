@@ -1,17 +1,25 @@
 import { dictionaries, type Locale } from "@/lib/i18n/dictionaries";
 
-export const PHRASE_IDS = [
+export const PRIMARY_PHRASE_IDS = [
   "help",
   "pain",
-  "cold",
-  "hot",
-  "thirsty",
   "bathroom",
-  "uncomfortable",
-  "rest",
+  "thirsty",
   "notUnderstood",
   "moreTime",
+] as const;
+
+export const EXTRA_PHRASE_IDS = [
+  "cold",
+  "hot",
+  "uncomfortable",
+  "rest",
   "question",
+] as const;
+
+export const PHRASE_IDS = [
+  ...PRIMARY_PHRASE_IDS,
+  ...EXTRA_PHRASE_IDS,
 ] as const;
 
 export type PhraseId = (typeof PHRASE_IDS)[number];

@@ -12,10 +12,10 @@ Leafi ayuda a comunicarse, pero **no es un dispositivo médico ni un servicio de
 
 ## Funciones
 
-- **Hablar ya (`/`):** 11 frases rápidas en botones grandes (como «Necesito ayuda», «Tengo dolor» con intensidad opcional, frío, calor, sed, baño, descanso o pedir más tiempo). Al tocar una frase, se muestra en texto grande y se lee en voz alta con la voz del navegador; si el dispositivo no puede leer en voz alta, avisa para mostrar la pantalla.
+- **Hablar ya (`/`):** 6 frases rápidas principales al entrar («Necesito ayuda», «Tengo dolor» con intensidad opcional, «Necesito ir al baño», «Tengo sed», «No entendí» y «Necesito más tiempo») y un botón «Más frases (5)» para mostrar u ocultar las otras 5 (frío, calor, molestia, descanso y pregunta), recordando la elección en los ajustes. Al tocar una frase, se muestra en texto grande y se lee en voz alta con la voz del navegador; si el dispositivo no puede leer en voz alta, avisa para mostrar la pantalla.
 - **Mi voz (`/voz`):** tablero para armar mensajes tocando palabras en orden. Incluye 42 palabras incorporadas en 7 categorías (34 con pictogramas de Mulberry Symbols) y una categoría «Mis palabras» para agregar, editar y borrar palabras propias (hasta 40 caracteres, sin pictograma). Permite leer el mensaje en voz alta, mostrarlo en pantalla grande, borrar la última palabra o todo, y guardar, editar o borrar frases favoritas.
 - **Pasaporte de comunicación (`/pasaporte` y `/p`):** formulario con 9 campos opcionales (cómo llamarme, cómo prefiero que me hablen, qué me ayuda, qué conviene evitar, señales para «sí», «no», «no sé» y «pausa», y una nota), con sugerencias rápidas y vista previa. Genera un código QR (también en pantalla completa) y un link que abre una vista de solo lectura para la otra persona.
-- **Ajustes (`/ajustes`):** tamaño de texto (Normal, 125 %, 150 %), alto contraste, cambio de idioma español/inglés, selección de voz del sistema por idioma, velocidad de lectura (lenta, normal, rápida) con prueba de voz, estado de uso sin internet e instalación en el celular (PWA), y borrado completo de los datos locales.
+- **Ajustes (`/ajustes`):** tamaño de texto (Normal, 125 %, 150 %), alto contraste, cambio de idioma español/inglés (si no se eligió uno a mano, usa el idioma del dispositivo si es español o inglés, o inglés por defecto), selección de voz del sistema por idioma, velocidad de lectura (lenta, normal, rápida) con prueba de voz, estado de uso sin internet e instalación en el celular (PWA), y borrado completo de los datos locales (que vuelve al idioma del dispositivo).
 - **Uso sin internet (PWA):** cuenta con manifiesto web y un service worker generado en la compilación que guarda las pantallas y recursos estáticos para usar Leafi sin conexión después de abrirla al menos una vez.
 
 ## Privacidad
@@ -57,7 +57,7 @@ Lo que está implementado en el código:
 - Contraste mínimo WCAG AA (4,5:1) y modo de alto contraste (7:1).
 - Tamaños en `rem` pensados para escalar sin romper el diseño, más ajuste propio de texto al 125 % y 150 %.
 - Sin animaciones decorativas, temporizadores ni cambios automáticos.
-- Idioma del documento (`lang`), título de la pestaña y página 404 adaptados al idioma elegido (español o inglés).
+- Idioma del documento (`lang`), título de la pestaña y página 404 adaptados al idioma activo (el elegido a mano o, si no se eligió, el del dispositivo entre español e inglés, con inglés por defecto).
 
 ## Limitaciones conocidas
 

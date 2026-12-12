@@ -28,6 +28,7 @@ interface SettingsContextValue {
   setHighContrast: (highContrast: boolean) => void;
   setSpeechRate: (speechRate: SpeechRate) => void;
   setVoiceForLocale: (locale: Locale, voiceId: string | null) => void;
+  setShowAllPhrases: (showAllPhrases: boolean) => void;
   resetSettings: () => void;
 }
 
@@ -100,6 +101,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [updateSettings],
   );
 
+  const setShowAllPhrases = useCallback(
+    (showAllPhrases: boolean) => {
+      updateSettings((current) => ({ ...current, showAllPhrases }));
+    },
+    [updateSettings],
+  );
+
   const resetSettings = useCallback(() => {
     const defaults = createDefaultSettings();
     settingsRef.current = defaults;
@@ -115,6 +123,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setHighContrast,
       setSpeechRate,
       setVoiceForLocale,
+      setShowAllPhrases,
       resetSettings,
     }),
     [
@@ -124,6 +133,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setHighContrast,
       setSpeechRate,
       setVoiceForLocale,
+      setShowAllPhrases,
       resetSettings,
     ],
   );

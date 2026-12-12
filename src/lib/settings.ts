@@ -27,6 +27,7 @@ export interface LeafiSettings {
   highContrast: boolean;
   speechRate: SpeechRate;
   voiceByLocale: Record<Locale, string | null>;
+  showAllPhrases: boolean;
 }
 
 export function createDefaultSettings(): LeafiSettings {
@@ -38,6 +39,7 @@ export function createDefaultSettings(): LeafiSettings {
       es: null,
       en: null,
     },
+    showAllPhrases: false,
   };
 }
 

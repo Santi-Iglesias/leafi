@@ -37,6 +37,8 @@ export interface Dictionary {
   };
   speakNow: {
     phrasesLabel: string;
+    morePhrases: string;
+    fewerPhrases: string;
     repeat: string;
     back: string;
     speechUnavailable: string;
@@ -303,6 +305,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     speakNow: {
       phrasesLabel: "Frases para hablar ya",
+      morePhrases: "Más frases",
+      fewerPhrases: "Menos frases",
       repeat: "Repetir",
       back: "Volver",
       speechUnavailable:
@@ -717,6 +721,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     speakNow: {
       phrasesLabel: "Phrases to speak now",
+      morePhrases: "More phrases",
+      fewerPhrases: "Fewer phrases",
       repeat: "Repeat",
       back: "Back",
       speechUnavailable: "This phone cannot read aloud. Show the screen.",

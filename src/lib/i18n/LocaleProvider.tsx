@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { detectBrowserLocale, resolveLocale } from "./detectLocale";
 import {
   DEFAULT_LOCALE,
   dictionaries,
@@ -38,7 +39,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = readStoredLocale();
-    const initialLocale = stored ?? DEFAULT_LOCALE;
+    const initialLocale = resolveLocale(stored);
     setLocaleState(initialLocale);
     document.documentElement.lang = initialLocale;
     setIsLoaded(true);
@@ -63,9 +64,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, [locale, setLocale]);
 
   const resetLocale = useCallback(() => {
-    setLocaleState(DEFAULT_LOCALE);
+    const detected = detectBrowserLocale();
+    setLocaleState(detected);
     if (typeof document !== "undefined") {
-      document.documentElement.lang = DEFAULT_LOCALE;
+      document.documentElement.lang = detected;
     }
   }, []);
 
