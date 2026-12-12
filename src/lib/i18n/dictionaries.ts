@@ -213,6 +213,20 @@ export interface Dictionary {
       testPhrase: string;
       testFailed: string;
     };
+    phoneUsage: {
+      heading: string;
+      offlineStatus: {
+        checking: string;
+        active: string;
+        preparing: string;
+        inactive: string;
+        unsupported: string;
+      };
+      installButton: string;
+      iosInstructions: string;
+      alreadyInstalled: string;
+      offlineVoiceNotice: string;
+    };
     clearData: {
       heading: string;
       description: string;
@@ -595,6 +609,23 @@ export const dictionaries: Record<Locale, Dictionary> = {
         testPhrase: "Hola, así suena mi voz en Leafi.",
         testFailed:
           "No se pudo reproducir la voz de prueba en este dispositivo.",
+      },
+      phoneUsage: {
+        heading: "Usar en el celular",
+        offlineStatus: {
+          checking: "Comprobando disponibilidad sin internet...",
+          active: "Leafi ya se puede usar sin internet.",
+          preparing: "Preparando Leafi para usar sin internet...",
+          inactive:
+            "El modo sin internet todavía no está activo en esta sesión.",
+          unsupported:
+            "Este navegador no permite usar Leafi sin internet.",
+        },
+        installButton: "Instalar Leafi",
+        iosInstructions:
+          "Para instalar Leafi en iPhone: Compartir → Agregar a inicio.",
+        alreadyInstalled: "Leafi ya está instalada en este dispositivo.",
+        offlineVoiceNotice: "La voz sin internet depende del teléfono.",
       },
       clearData: {
         heading: "Borrar mis datos",
@@ -981,6 +1012,21 @@ export const dictionaries: Record<Locale, Dictionary> = {
         testButton: "Test voice",
         testPhrase: "Hello, this is how my voice sounds in Leafi.",
         testFailed: "Could not play the test voice on this device.",
+      },
+      phoneUsage: {
+        heading: "Use on your phone",
+        offlineStatus: {
+          checking: "Checking offline availability...",
+          active: "Leafi can now be used without internet.",
+          preparing: "Preparing Leafi for offline use...",
+          inactive: "Offline mode is not active in this session yet.",
+          unsupported: "This browser does not allow using Leafi without internet.",
+        },
+        installButton: "Install Leafi",
+        iosInstructions:
+          "To install Leafi on iPhone: Share → Add to Home Screen.",
+        alreadyInstalled: "Leafi is already installed on this device.",
+        offlineVoiceNotice: "Offline voice depends on your phone.",
       },
       clearData: {
         heading: "Delete my data",

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import { DEFAULT_LOCALE, dictionaries } from "@/lib/i18n/dictionaries";
 import { SettingsProvider } from "@/lib/SettingsProvider";
@@ -12,6 +13,24 @@ const settingsInitScript = getSettingsInitScript();
 export const metadata: Metadata = {
   title: `${defaultDictionary.app.name} — ${defaultDictionary.app.tagline}`,
   description: defaultDictionary.app.description,
+  appleWebApp: {
+    capable: true,
+    title: defaultDictionary.app.name,
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
@@ -30,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="min-h-dvh bg-canvas text-ink antialiased">
+        <PwaRegistrar />
         <SettingsProvider>
           <LocaleProvider>{children}</LocaleProvider>
         </SettingsProvider>

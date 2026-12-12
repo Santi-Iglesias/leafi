@@ -4,6 +4,7 @@ import { useCallback, useId, useRef, useState } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import { BigButton } from "@/components/BigButton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { PhoneUsageSection } from "@/components/PhoneUsageSection";
 import { SettingsOptionGroup } from "@/components/SettingsOptionGroup";
 import { VoiceSettingsSection } from "@/components/VoiceSettingsSection";
 import { clearAllLeafiData } from "@/lib/clearAllData";
@@ -216,6 +217,8 @@ export function SettingsScreen() {
         </section>
 
         <VoiceSettingsSection />
+
+        <PhoneUsageSection />
 
         <section
           aria-labelledby={clearDataHeadingId}
