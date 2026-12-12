@@ -1,15 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppHeader } from "@/components/AppHeader";
+import { PhraseHelperIcon } from "@/components/AppIcons";
 import { BigButton } from "@/components/BigButton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { CustomWordDialog } from "@/components/CustomWordDialog";
 import { FavoritesSection } from "@/components/FavoritesSection";
 import { MessageBar } from "@/components/MessageBar";
+import { PhraseConsentDialog } from "@/components/PhraseConsentDialog";
+import { PhraseHelperDialog } from "@/components/PhraseHelperDialog";
 import { VoiceMessageDialog } from "@/components/VoiceMessageDialog";
 import { WordBoard } from "@/components/WordBoard";
+import type { Locale } from "@/lib/i18n/dictionaries";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import {
+  checkPhraseAvailability,
+  getCachedPhraseAvailability,
+} from "@/lib/phraseClient";
 import { useSettings } from "@/lib/SettingsProvider";
 import { MAIN_CONTENT_ID } from "@/lib/skipToContent";
 import {
@@ -63,7 +71,7 @@ type CustomWordModalState =
 
 export function MyVoiceScreen() {
   const { locale, dictionary } = useLocale();
-  const { settings } = useSettings();
+  const { settings, setPhraseHelperConsent } = useSettings();
   const [voiceState, setVoiceState] = useState<VoiceState>(
     createEmptyVoiceState,
   );
@@ -76,7 +84,12 @@ export function MyVoiceScreen() {
   const [statusKey, setStatusKey] = useState<StatusKey | null>(null);
 
   const [dialogMessage, setDialogMessage] = useState<string | null>(null);
+  const [dialogLocale, setDialogLocale] = useState<Locale>(locale);
   const [dialogSpeechUnavailable, setDialogSpeechUnavailable] = useState(false);
+
+  const [phraseHelperAvailable, setPhraseHelperAvailable] = useState(false);
+  const [phraseConsentOpen, setPhraseConsentOpen] = useState(false);
+  const [phraseHelperOpen, setPhraseHelperOpen] = useState(false);
 
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(
     null,
@@ -90,6 +103,9 @@ export function MyVoiceScreen() {
   const messageDialogTriggerRef = useRef<HTMLButtonElement | null>(null);
   const confirmDialogTriggerRef = useRef<HTMLButtonElement | null>(null);
   const customWordTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const phraseHelperTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const consentTransitionToHelperRef = useRef(false);
+  const helperTransitionToMessageRef = useRef(false);
 
   useEffect(() => {
     const loaded = loadVoiceState();
@@ -104,6 +120,27 @@ export function MyVoiceScreen() {
     return () => {
       cleanup();
       stopSpeaking();
+    };
+  }, []);
+
+  useEffect(() => {
+    const cached = getCachedPhraseAvailability();
+    if (cached?.available) {
+      setPhraseHelperAvailable(true);
+      return;
+    }
+
+    const controller = new AbortController();
+    void checkPhraseAvailability({ signal: controller.signal }).then(
+      (result) => {
+        if (!controller.signal.aborted && result.available) {
+          setPhraseHelperAvailable(true);
+        }
+      },
+    );
+
+    return () => {
+      controller.abort();
     };
   }, []);
 
@@ -126,6 +163,7 @@ export function MyVoiceScreen() {
       }
 
       if (!isSpeechSupported()) {
+        setDialogLocale(locale);
         setDialogMessage(text);
         setDialogSpeechUnavailable(true);
         return;
@@ -136,12 +174,14 @@ export function MyVoiceScreen() {
         voiceId: settings.voiceByLocale[locale],
         rate: settings.speechRate,
         onError: () => {
+          setDialogLocale(locale);
           setDialogMessage(text);
           setDialogSpeechUnavailable(true);
         },
       });
 
       if (!result.ok) {
+        setDialogLocale(locale);
         setDialogMessage(text);
         setDialogSpeechUnavailable(true);
       }
@@ -150,6 +190,15 @@ export function MyVoiceScreen() {
   );
 
   const formattedMessage = formatMessage(voiceState.message, locale);
+  const selectedWords = useMemo(
+    () =>
+      voiceState.message.map((token) =>
+        token.type === "builtin"
+          ? dictionary.voice.words[token.id]
+          : token.text,
+      ),
+    [voiceState.message, dictionary.voice.words],
+  );
 
   const handleAddBuiltinWord = (wordId: BuiltinWordId) => {
     setStatusKey(null);
@@ -200,8 +249,83 @@ export function MyVoiceScreen() {
       return;
     }
     messageDialogTriggerRef.current = trigger;
+    setDialogLocale(locale);
     setDialogMessage(formattedMessage);
     setDialogSpeechUnavailable(!isSpeechSupported());
+  };
+
+  const handleOpenPhraseHelper = (trigger: HTMLButtonElement) => {
+    if (voiceState.message.length === 0) {
+      return;
+    }
+    phraseHelperTriggerRef.current = trigger;
+    if (!settings.phraseHelperConsent) {
+      setPhraseConsentOpen(true);
+      return;
+    }
+    setPhraseHelperOpen(true);
+  };
+
+  const handleAcceptPhraseConsent = () => {
+    setPhraseHelperConsent(true);
+    consentTransitionToHelperRef.current = true;
+    setPhraseConsentOpen(false);
+    setPhraseHelperOpen(true);
+  };
+
+  const handleClosePhraseConsent = useCallback(() => {
+    setPhraseConsentOpen(false);
+    if (consentTransitionToHelperRef.current) {
+      consentTransitionToHelperRef.current = false;
+      return;
+    }
+    const trigger = phraseHelperTriggerRef.current;
+    phraseHelperTriggerRef.current = null;
+    if (trigger && trigger.isConnected) {
+      trigger.focus();
+    }
+  }, []);
+
+  const handleClosePhraseHelper = useCallback(() => {
+    setPhraseHelperOpen(false);
+    if (helperTransitionToMessageRef.current) {
+      helperTransitionToMessageRef.current = false;
+      return;
+    }
+    const trigger = phraseHelperTriggerRef.current;
+    phraseHelperTriggerRef.current = null;
+    if (trigger && trigger.isConnected) {
+      trigger.focus();
+    }
+  }, []);
+
+  const handleSelectProposedPhrase = (
+    optionText: string,
+    optionLocale: Locale,
+  ) => {
+    messageDialogTriggerRef.current = phraseHelperTriggerRef.current;
+    helperTransitionToMessageRef.current = true;
+    setPhraseHelperOpen(false);
+    setDialogLocale(optionLocale);
+    setDialogMessage(optionText);
+
+    if (!isSpeechSupported()) {
+      setDialogSpeechUnavailable(true);
+      return;
+    }
+
+    setDialogSpeechUnavailable(false);
+    // Speak synchronously inside the click gesture so iOS Safari allows audio output.
+    const result = speak(optionText, optionLocale, {
+      voiceId: settings.voiceByLocale[optionLocale],
+      rate: settings.speechRate,
+      onError: () => {
+        setDialogSpeechUnavailable(true);
+      },
+    });
+    if (!result.ok) {
+      setDialogSpeechUnavailable(true);
+    }
   };
 
   const handleSpeakInsideDialog = () => {
@@ -212,8 +336,8 @@ export function MyVoiceScreen() {
       setDialogSpeechUnavailable(true);
       return;
     }
-    const result = speak(dialogMessage, locale, {
-      voiceId: settings.voiceByLocale[locale],
+    const result = speak(dialogMessage, dialogLocale, {
+      voiceId: settings.voiceByLocale[dialogLocale],
       rate: settings.speechRate,
       onError: () => {
         setDialogSpeechUnavailable(true);
@@ -500,6 +624,18 @@ export function MyVoiceScreen() {
           onDeleteLast={handleDeleteLast}
         />
 
+        {phraseHelperAvailable ? (
+          <BigButton
+            variant="secondary"
+            disabled={isMessageEmpty}
+            onClick={(event) => handleOpenPhraseHelper(event.currentTarget)}
+            className="w-full gap-2"
+          >
+            <PhraseHelperIcon className="h-5 w-5" />
+            <span>{dictionary.voice.phraseHelper.button}</span>
+          </BigButton>
+        ) : null}
+
         {editingFavoriteId !== null ? (
           <section
             aria-label={dictionary.voice.composer.editingFavoriteNotice}
@@ -640,6 +776,21 @@ export function MyVoiceScreen() {
         speechUnavailable={dialogSpeechUnavailable}
         onSpeak={handleSpeakInsideDialog}
         onClose={handleCloseMessageDialog}
+      />
+
+      <PhraseConsentDialog
+        isOpen={phraseConsentOpen}
+        onAccept={handleAcceptPhraseConsent}
+        onClose={handleClosePhraseConsent}
+      />
+
+      <PhraseHelperDialog
+        isOpen={phraseHelperOpen}
+        words={selectedWords}
+        formattedMessage={formattedMessage}
+        initialLanguage={locale}
+        onSelectOption={handleSelectProposedPhrase}
+        onClose={handleClosePhraseHelper}
       />
 
       <ConfirmDialog

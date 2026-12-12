@@ -29,6 +29,7 @@ interface SettingsContextValue {
   setSpeechRate: (speechRate: SpeechRate) => void;
   setVoiceForLocale: (locale: Locale, voiceId: string | null) => void;
   setShowAllPhrases: (showAllPhrases: boolean) => void;
+  setPhraseHelperConsent: (phraseHelperConsent: boolean) => void;
   resetSettings: () => void;
 }
 
@@ -108,6 +109,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [updateSettings],
   );
 
+  const setPhraseHelperConsent = useCallback(
+    (phraseHelperConsent: boolean) => {
+      updateSettings((current) => ({ ...current, phraseHelperConsent }));
+    },
+    [updateSettings],
+  );
+
   const resetSettings = useCallback(() => {
     const defaults = createDefaultSettings();
     settingsRef.current = defaults;
@@ -124,6 +132,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setSpeechRate,
       setVoiceForLocale,
       setShowAllPhrases,
+      setPhraseHelperConsent,
       resetSettings,
     }),
     [
@@ -134,6 +143,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setSpeechRate,
       setVoiceForLocale,
       setShowAllPhrases,
+      setPhraseHelperConsent,
       resetSettings,
     ],
   );

@@ -39,6 +39,7 @@ describe("settingsStorage", () => {
         en: "Google US English",
       },
       showAllPhrases: true,
+      phraseHelperConsent: true,
     };
 
     expect(saveSettings(settings, storage)).toEqual({ ok: true });
@@ -107,6 +108,7 @@ describe("settingsStorage", () => {
           en: null,
         },
         showAllPhrases: false,
+        phraseHelperConsent: false,
       },
       recovered: true,
     });
@@ -133,6 +135,7 @@ describe("settingsStorage", () => {
           en: null,
         },
         showAllPhrases: false,
+        phraseHelperConsent: false,
       },
       recovered: true,
     });
@@ -184,13 +187,14 @@ describe("settingsStorage", () => {
           en: null,
         },
         showAllPhrases: false,
+        phraseHelperConsent: false,
       },
       ok: true,
       recovered: false,
     });
   });
 
-  it("recovers safely when showAllPhrases has an invalid type", () => {
+  it("recovers safely when showAllPhrases or phraseHelperConsent has an invalid type", () => {
     const raw = JSON.stringify({
       version: SETTINGS_STORAGE_VERSION,
       data: {
@@ -202,6 +206,7 @@ describe("settingsStorage", () => {
           en: null,
         },
         showAllPhrases: "yes",
+        phraseHelperConsent: 1,
       },
     });
 
@@ -215,6 +220,7 @@ describe("settingsStorage", () => {
           en: null,
         },
         showAllPhrases: false,
+        phraseHelperConsent: false,
       },
       recovered: true,
     });

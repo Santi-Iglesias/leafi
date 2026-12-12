@@ -68,6 +68,8 @@ describe("toPrecacheUrl", () => {
     expect(toPrecacheUrl(".DS_Store")).toBeNull();
     expect(toPrecacheUrl("icons/.DS_Store")).toBeNull();
     expect(toPrecacheUrl("Thumbs.db")).toBeNull();
+    expect(toPrecacheUrl("api/phrase.html")).toBeNull();
+    expect(toPrecacheUrl("api/phrase.txt")).toBeNull();
     expect(toPrecacheUrl("random.pdf")).toBeNull();
   });
 });
@@ -133,6 +135,7 @@ describe("renderServiceWorker", () => {
     expect(source).toContain('"/voz.txt"');
     expect(source).toContain('request.method !== "GET"');
     expect(source).toContain("url.origin !== self.location.origin");
+    expect(source).toContain('url.pathname.startsWith("/api/")');
     expect(source).toContain("ignoreSearch: true");
     expect(source).not.toContain("skipWaiting");
     expect(source).not.toContain("localStorage");

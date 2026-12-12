@@ -22,6 +22,7 @@ const EXCLUDED_EXACT_PATHS = new Set([
 ]);
 
 const EXCLUDED_PREFIXES = [
+  "api/",
   "404/",
   "500/",
   "_not-found/",
@@ -285,7 +286,12 @@ self.addEventListener("fetch", (event) => {
   }
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || url.pathname === "/sw.js") {
+  if (
+    url.origin !== self.location.origin ||
+    url.pathname === "/sw.js" ||
+    url.pathname === "/api" ||
+    url.pathname.startsWith("/api/")
+  ) {
     return;
   }
 

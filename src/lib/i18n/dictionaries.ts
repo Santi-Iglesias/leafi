@@ -112,6 +112,36 @@ export interface Dictionary {
       speak: string;
       back: string;
     };
+    phraseHelper: {
+      button: string;
+      consentTitle: string;
+      consentBody: string;
+      consentAccuracyNote: string;
+      consentRevokeNote: string;
+      consentAccept: string;
+      consentCancel: string;
+      dialogTitle: string;
+      wordsLabel: string;
+      outputLanguageLabel: string;
+      languageSpanish: string;
+      languageEnglish: string;
+      loading: string;
+      chooseHint: string;
+      optionSpeakPrefix: string;
+      metricsLabel: string;
+      metricsMsUnit: string;
+      metricsTokensPerSecondUnit: string;
+      retry: string;
+      back: string;
+      errorOffline: string;
+      errorRateLimited: string;
+      errorRateLimitedWithSecondsPrefix: string;
+      errorRateLimitedWithSecondsSuffix: string;
+      errorTooManyWords: string;
+      errorMalformed: string;
+      errorTimeout: string;
+      errorGeneric: string;
+    };
     attribution: {
       prefix: string;
       symbolsName: string;
@@ -242,9 +272,18 @@ export interface Dictionary {
       clearedStatus: string;
       clearFailedStatus: string;
     };
+    phraseHelper: {
+      heading: string;
+      description: string;
+      statusAllowed: string;
+      statusNotAllowed: string;
+      revokeButton: string;
+      revokedStatus: string;
+    };
     privacy: {
       heading: string;
       localOnly: string;
+      phraseHelper: string;
       noAccountsOrEmergency: string;
       systemVoices: string;
     };
@@ -436,6 +475,48 @@ export const dictionaries: Record<Locale, Dictionary> = {
       dialog: {
         speak: "Hablar",
         back: "Volver",
+      },
+      phraseHelper: {
+        button: "Armar la frase",
+        consentTitle: "Antes de usar «Armar la frase»",
+        consentBody:
+          "Para proponer hasta 3 oraciones, las palabras que elegiste se envían por internet a Nebius. Leafi no guarda ni registra tus palabras.",
+        consentAccuracyNote:
+          "Las frases propuestas pueden equivocarse. Revisalas siempre: nada se lee ni cambia tu mensaje sin que lo toques.",
+        consentRevokeNote:
+          "Podés retirar este permiso cuando quieras en Ajustes o con «Borrar mis datos».",
+        consentAccept: "Acepto y continuar",
+        consentCancel: "Cancelar",
+        dialogTitle: "Armar la frase",
+        wordsLabel: "Tus palabras",
+        outputLanguageLabel: "Idioma de las opciones",
+        languageSpanish: "Español",
+        languageEnglish: "English",
+        loading: "Armando opciones con tus palabras...",
+        chooseHint:
+          "Tocá una opción para leerla y mostrarla en pantalla. Tu mensaje original no se borra.",
+        optionSpeakPrefix: "Elegir y leer:",
+        metricsLabel: "Datos de esta respuesta",
+        metricsMsUnit: "ms",
+        metricsTokensPerSecondUnit: "tok/s",
+        retry: "Intentar de nuevo",
+        back: "Volver",
+        errorOffline:
+          "No hay conexión a internet. Podés volver y usar tu mensaje original como siempre.",
+        errorRateLimited:
+          "Se alcanzó el límite de pedidos por ahora. Esperá un momento o volvé para usar tu mensaje original.",
+        errorRateLimitedWithSecondsPrefix:
+          "Se alcanzó el límite de pedidos. Esperá unos ",
+        errorRateLimitedWithSecondsSuffix:
+          " segundos o volvé para usar tu mensaje original.",
+        errorTooManyWords:
+          "Hay demasiadas palabras para armar la frase (máximo 12). Podés quitar alguna o usar tu mensaje original.",
+        errorMalformed:
+          "No se pudieron leer las opciones devueltas. Tu mensaje original sigue intacto.",
+        errorTimeout:
+          "El servicio tardó demasiado en responder. Tu mensaje original sigue intacto.",
+        errorGeneric:
+          "No se pudieron proponer frases ahora. Tu mensaje original sigue intacto.",
       },
       attribution: {
         prefix: "Pictogramas: ",
@@ -642,13 +723,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       clearData: {
         heading: "Borrar mis datos",
         description:
-          "Borra el mensaje actual, tus favoritas, tus palabras propias, tu pasaporte, el idioma y los ajustes de este teléfono.",
+          "Borra el mensaje actual, tus favoritas, tus palabras propias, tu pasaporte, el idioma, los ajustes y el permiso de «Armar la frase» de este teléfono.",
         sharedLinksNotice:
           "Los QR o links que ya compartiste siguen funcionando porque los datos están dentro del link.",
         button: "Borrar mis datos",
         confirmTitle: "¿Borrar todos tus datos de Leafi?",
         confirmPreview:
-          "Se borrarán tu mensaje, favoritas, palabras propias, pasaporte, idioma y ajustes de este teléfono. Los QR o links ya compartidos seguirán funcionando.",
+          "Se borrarán tu mensaje, favoritas, palabras propias, pasaporte, idioma, ajustes y el permiso de «Armar la frase» de este teléfono. Los QR o links ya compartidos seguirán funcionando.",
         confirmAction: "Sí, borrar todo",
         cancelAction: "Cancelar",
         clearedStatus:
@@ -656,10 +737,22 @@ export const dictionaries: Record<Locale, Dictionary> = {
         clearFailedStatus:
           "Se restauraron los valores en pantalla, pero este teléfono no permitió borrar el almacenamiento local.",
       },
+      phraseHelper: {
+        heading: "Armar la frase (con internet)",
+        description:
+          "Permite enviar las palabras elegidas en Mi voz por internet a Nebius para proponer hasta 3 oraciones.",
+        statusAllowed: "Permiso activo en este dispositivo.",
+        statusNotAllowed:
+          "Permiso no otorgado. Se pedirá tu confirmación antes de enviar palabras.",
+        revokeButton: "Retirar permiso",
+        revokedStatus: "Se retiró el permiso para «Armar la frase».",
+      },
       privacy: {
         heading: "Privacidad",
         localOnly:
-          "Todo lo que escribís queda guardado únicamente en este teléfono.",
+          "Tus mensajes, favoritas, palabras propias, pasaporte y ajustes quedan guardados únicamente en este teléfono.",
+        phraseHelper:
+          "Si elegís usar «Armar la frase» en Mi voz y aceptás el aviso, solo las palabras elegidas se envían por internet a Nebius para proponer oraciones. Leafi no las guarda; lo que haga Nebius con ellas depende de sus políticas.",
         noAccountsOrEmergency:
           "No hay cuentas ni analíticas, y Leafi no es un servicio de emergencia.",
         systemVoices:
@@ -851,6 +944,48 @@ export const dictionaries: Record<Locale, Dictionary> = {
       dialog: {
         speak: "Speak",
         back: "Back",
+      },
+      phraseHelper: {
+        button: "Build sentence",
+        consentTitle: 'Before using "Build sentence"',
+        consentBody:
+          "To propose up to 3 sentences, your chosen words are sent over the internet to Nebius. Leafi does not store or log your words.",
+        consentAccuracyNote:
+          "Proposed sentences can be wrong. Always check them: nothing is spoken and your message is never replaced unless you tap an option.",
+        consentRevokeNote:
+          'You can withdraw this permission anytime in Settings or with "Delete my data".',
+        consentAccept: "Accept and continue",
+        consentCancel: "Cancel",
+        dialogTitle: "Build sentence",
+        wordsLabel: "Your words",
+        outputLanguageLabel: "Language for options",
+        languageSpanish: "Español",
+        languageEnglish: "English",
+        loading: "Building sentence options from your words...",
+        chooseHint:
+          "Tap an option to read it aloud and show it on screen. Your original message is never lost.",
+        optionSpeakPrefix: "Choose and speak:",
+        metricsLabel: "Details for this response",
+        metricsMsUnit: "ms",
+        metricsTokensPerSecondUnit: "tok/s",
+        retry: "Try again",
+        back: "Back",
+        errorOffline:
+          "No internet connection. You can go back and use your original message as usual.",
+        errorRateLimited:
+          "Request limit reached for now. Wait a moment or go back to use your original message.",
+        errorRateLimitedWithSecondsPrefix:
+          "Request limit reached. Wait about ",
+        errorRateLimitedWithSecondsSuffix:
+          " seconds or go back to use your original message.",
+        errorTooManyWords:
+          "There are too many words to build a sentence (maximum 12). Remove some or use your original message.",
+        errorMalformed:
+          "Could not read the proposed options. Your original message is still intact.",
+        errorTimeout:
+          "The service took too long to respond. Your original message is still intact.",
+        errorGeneric:
+          "Could not propose sentences right now. Your original message is still intact.",
       },
       attribution: {
         prefix: "Symbols: ",
@@ -1053,13 +1188,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       clearData: {
         heading: "Delete my data",
         description:
-          "Deletes your current message, favorites, custom words, passport, language, and settings from this phone.",
+          'Deletes your current message, favorites, custom words, passport, language, settings, and the "Build sentence" permission from this phone.',
         sharedLinksNotice:
           "QR codes or links you already shared keep working because the data is inside the link.",
         button: "Delete my data",
         confirmTitle: "Delete all your Leafi data?",
         confirmPreview:
-          "This will delete your message, favorites, custom words, passport, language, and settings from this phone. QR codes or links already shared will keep working.",
+          'This will delete your message, favorites, custom words, passport, language, settings, and the "Build sentence" permission from this phone. QR codes or links already shared will keep working.',
         confirmAction: "Yes, delete all",
         cancelAction: "Cancel",
         clearedStatus:
@@ -1067,9 +1202,22 @@ export const dictionaries: Record<Locale, Dictionary> = {
         clearFailedStatus:
           "Defaults were restored on screen, but this phone did not allow clearing local storage.",
       },
+      phraseHelper: {
+        heading: "Build sentence (online)",
+        description:
+          "Allows sending the words you choose in My voice over the internet to Nebius to propose up to 3 sentences.",
+        statusAllowed: "Permission is active on this device.",
+        statusNotAllowed:
+          "Permission is not granted. You will be asked before any words are sent.",
+        revokeButton: "Withdraw permission",
+        revokedStatus: 'Permission for "Build sentence" was withdrawn.',
+      },
       privacy: {
         heading: "Privacy",
-        localOnly: "Everything you write stays saved only on this phone.",
+        localOnly:
+          "Your messages, favorites, custom words, passport, and settings stay saved only on this phone.",
+        phraseHelper:
+          'If you choose to use "Build sentence" in My voice and accept the notice, only the selected words are sent over the internet to Nebius to propose sentences. Leafi does not store them; what Nebius does with them depends on its policies.',
         noAccountsOrEmergency:
           "There are no accounts or analytics, and Leafi is not an emergency service.",
         systemVoices: "Voices are provided by your browser or phone system.",

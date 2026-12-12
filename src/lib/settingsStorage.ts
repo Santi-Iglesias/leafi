@@ -117,6 +117,14 @@ export function parseStoredSettings(raw: string): {
     }
   }
 
+  if (data.phraseHelperConsent !== undefined) {
+    if (typeof data.phraseHelperConsent === "boolean") {
+      settings.phraseHelperConsent = data.phraseHelperConsent;
+    } else {
+      recovered = true;
+    }
+  }
+
   return { settings, recovered };
 }
 
@@ -201,6 +209,7 @@ export function saveSettings(
       en: normalizeVoiceId(settings.voiceByLocale.en),
     },
     showAllPhrases: Boolean(settings.showAllPhrases),
+    phraseHelperConsent: Boolean(settings.phraseHelperConsent),
   };
 
   const payload: StoredSettingsPayloadV1 = {

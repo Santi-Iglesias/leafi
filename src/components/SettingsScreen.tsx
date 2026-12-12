@@ -5,6 +5,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { BigButton } from "@/components/BigButton";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PhoneUsageSection } from "@/components/PhoneUsageSection";
+import { PhraseHelperSettingsSection } from "@/components/PhraseHelperSettingsSection";
 import { SettingsOptionGroup } from "@/components/SettingsOptionGroup";
 import { VoiceSettingsSection } from "@/components/VoiceSettingsSection";
 import { clearAllLeafiData } from "@/lib/clearAllData";
@@ -225,6 +226,8 @@ export function SettingsScreen() {
 
         <PhoneUsageSection />
 
+        <PhraseHelperSettingsSection />
+
         <section
           aria-labelledby={clearDataHeadingId}
           className="leafi-card flex min-w-0 flex-col gap-3 rounded-3xl p-4 sm:p-5"
@@ -264,6 +267,9 @@ export function SettingsScreen() {
             {dictionary.settings.privacy.localOnly}{" "}
             {dictionary.settings.privacy.noAccountsOrEmergency}{" "}
             {dictionary.settings.privacy.systemVoices}
+          </p>
+          <p className="text-base leading-relaxed text-ink break-words">
+            {dictionary.settings.privacy.phraseHelper}
           </p>
         </section>
       </main>

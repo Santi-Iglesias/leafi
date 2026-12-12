@@ -114,6 +114,26 @@ export function BackspaceIcon({ className = "h-5 w-5" }: IconProps) {
   );
 }
 
+export function PhraseHelperIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.1}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={["shrink-0", className].filter(Boolean).join(" ")}
+    >
+      <path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6A3.5 3.5 0 0 1 16.5 16H11l-4.5 4v-4H7.5A3.5 3.5 0 0 1 4 12.5v-6Z" />
+      <path d="M8.5 8.5h7" />
+      <path d="M8.5 12h4.5" />
+    </svg>
+  );
+}
+
 export function CategoryIcon({
   id,
   className = "h-6 w-6",
