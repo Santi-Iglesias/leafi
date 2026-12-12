@@ -3,7 +3,7 @@ import {
   handlePhraseGet,
   handlePhrasePost,
   type PhraseEnv,
-} from "../src/lib/phraseServer";
+} from "../src/lib/phraseServer.js";
 
 const rateLimiter = createRateLimiter();
 
