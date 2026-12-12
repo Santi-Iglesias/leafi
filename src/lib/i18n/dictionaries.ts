@@ -4,6 +4,7 @@ import type {
   PassportSuggestionField,
 } from "@/lib/passport";
 import type { PainIntensity, PhraseId } from "@/lib/phrases";
+import type { SpeechRate, TextSize } from "@/lib/settings";
 import type { BuiltinWordId, CategoryId } from "@/lib/vocabulary";
 
 export type Locale = "es" | "en";
@@ -17,6 +18,7 @@ export interface Dictionary {
     description: string;
   };
   header: {
+    settings: string;
     switchLanguage: string;
     switchLanguageLabel: string;
   };
@@ -175,6 +177,61 @@ export interface Dictionary {
     };
     dismissStatus: string;
   };
+  settings: {
+    pageTitle: string;
+    intro: string;
+    storageUnavailable: string;
+    dismissStatus: string;
+    textSize: {
+      heading: string;
+      description: string;
+      options: Record<TextSize, string>;
+    };
+    contrast: {
+      heading: string;
+      description: string;
+      off: string;
+      on: string;
+    };
+    language: {
+      heading: string;
+      description: string;
+      spanish: string;
+      english: string;
+    };
+    voice: {
+      heading: string;
+      description: string;
+      unsupported: string;
+      noVoicesForLanguage: string;
+      savedVoiceMissing: string;
+      selectLabel: string;
+      automaticOption: string;
+      rateHeading: string;
+      rates: Record<SpeechRate, string>;
+      testButton: string;
+      testPhrase: string;
+      testFailed: string;
+    };
+    clearData: {
+      heading: string;
+      description: string;
+      sharedLinksNotice: string;
+      button: string;
+      confirmTitle: string;
+      confirmPreview: string;
+      confirmAction: string;
+      cancelAction: string;
+      clearedStatus: string;
+      clearFailedStatus: string;
+    };
+    privacy: {
+      heading: string;
+      localOnly: string;
+      noAccountsOrEmergency: string;
+      systemVoices: string;
+    };
+  };
 }
 
 export const dictionaries: Record<Locale, Dictionary> = {
@@ -186,6 +243,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         "Comunicador accesible con frases grandes con voz, tablero de pictogramas y pasaporte de comunicación por QR.",
     },
     header: {
+      settings: "Ajustes",
       switchLanguage: "English",
       switchLanguageLabel: "English — cambiar idioma a inglés",
     },
@@ -486,6 +544,85 @@ export const dictionaries: Record<Locale, Dictionary> = {
       },
       dismissStatus: "Cerrar",
     },
+    settings: {
+      pageTitle: "Ajustes",
+      intro:
+        "Los cambios se aplican al instante y quedan guardados en este teléfono.",
+      storageUnavailable:
+        "Este teléfono no permite guardar los cambios. Podés cambiar los ajustes ahora, pero al cerrar volverán a los valores iniciales.",
+      dismissStatus: "Cerrar",
+      textSize: {
+        heading: "Tamaño de texto",
+        description:
+          "Ajusta el tamaño de todo el texto respetando la configuración de tu navegador.",
+        options: {
+          normal: "Normal",
+          large: "Grande (125\u00A0%)",
+          xlarge: "Muy grande (150\u00A0%)",
+        },
+      },
+      contrast: {
+        heading: "Alto contraste",
+        description:
+          "Usa colores muy marcados y bordes más visibles en todas las pantallas.",
+        off: "Desactivado",
+        on: "Activado",
+      },
+      language: {
+        heading: "Idioma",
+        description: "Elegí el idioma de los botones, las frases y las voces.",
+        spanish: "Español",
+        english: "English",
+      },
+      voice: {
+        heading: "Voz",
+        description: "Elegí cómo lee Leafi en voz alta en todas las pantallas.",
+        unsupported:
+          "Este teléfono o navegador no puede leer en voz alta. Podés seguir usando Leafi mostrando los textos en pantalla.",
+        noVoicesForLanguage:
+          "No se encontraron voces en español en este dispositivo. Leafi intentará usar la voz automática del sistema.",
+        savedVoiceMissing:
+          "La voz que habías guardado no está disponible en este dispositivo. Se está usando la opción automática.",
+        selectLabel: "Voz para español",
+        automaticOption: "Automática",
+        rateHeading: "Velocidad",
+        rates: {
+          slow: "Lenta",
+          normal: "Normal",
+          fast: "Rápida",
+        },
+        testButton: "Probar voz",
+        testPhrase: "Hola, así suena mi voz en Leafi.",
+        testFailed:
+          "No se pudo reproducir la voz de prueba en este dispositivo.",
+      },
+      clearData: {
+        heading: "Borrar mis datos",
+        description:
+          "Borra el mensaje actual, tus favoritas, tus palabras propias, tu pasaporte, el idioma y los ajustes de este teléfono.",
+        sharedLinksNotice:
+          "Los QR o links que ya compartiste siguen funcionando porque los datos están dentro del link.",
+        button: "Borrar mis datos",
+        confirmTitle: "¿Borrar todos tus datos de Leafi?",
+        confirmPreview:
+          "Se borrarán tu mensaje, favoritas, palabras propias, pasaporte, idioma y ajustes de este teléfono. Los QR o links ya compartidos seguirán funcionando.",
+        confirmAction: "Sí, borrar todo",
+        cancelAction: "Cancelar",
+        clearedStatus:
+          "Se borraron todos tus datos y se restauraron los valores iniciales.",
+        clearFailedStatus:
+          "Se restauraron los valores en pantalla, pero este teléfono no permitió borrar el almacenamiento local.",
+      },
+      privacy: {
+        heading: "Privacidad",
+        localOnly:
+          "Todo lo que escribís queda guardado únicamente en este teléfono.",
+        noAccountsOrEmergency:
+          "No hay cuentas ni analíticas, y Leafi no es un servicio de emergencia.",
+        systemVoices:
+          "La voz la provee el navegador o el sistema del teléfono.",
+      },
+    },
   },
   en: {
     app: {
@@ -495,6 +632,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         "Accessible communicator with large spoken phrases, a symbol board, and a QR communication passport.",
     },
     header: {
+      settings: "Settings",
       switchLanguage: "Español",
       switchLanguageLabel: "Español — switch language to Spanish",
     },
@@ -793,6 +931,81 @@ export const dictionaries: Record<Locale, Dictionary> = {
         createMine: "Create my own",
       },
       dismissStatus: "Close",
+    },
+    settings: {
+      pageTitle: "Settings",
+      intro: "Changes apply right away and stay saved on this phone.",
+      storageUnavailable:
+        "This phone cannot save changes. You can change settings now, but they will reset when you close the app.",
+      dismissStatus: "Close",
+      textSize: {
+        heading: "Text size",
+        description:
+          "Scales all text while respecting your browser font size setting.",
+        options: {
+          normal: "Normal",
+          large: "Large (125%)",
+          xlarge: "Very large (150%)",
+        },
+      },
+      contrast: {
+        heading: "High contrast",
+        description:
+          "Uses stronger colors and clearer borders on every screen.",
+        off: "Off",
+        on: "On",
+      },
+      language: {
+        heading: "Language",
+        description: "Choose the language for buttons, phrases, and voices.",
+        spanish: "Español",
+        english: "English",
+      },
+      voice: {
+        heading: "Voice",
+        description: "Choose how Leafi reads aloud on every screen.",
+        unsupported:
+          "This phone or browser cannot read aloud. You can keep using Leafi by showing text on screen.",
+        noVoicesForLanguage:
+          "No English voices were found on this device. Leafi will try to use the system default voice.",
+        savedVoiceMissing:
+          "Your saved voice is not available on this device. Using the automatic option instead.",
+        selectLabel: "Voice for English",
+        automaticOption: "Automatic",
+        rateHeading: "Speed",
+        rates: {
+          slow: "Slow",
+          normal: "Normal",
+          fast: "Fast",
+        },
+        testButton: "Test voice",
+        testPhrase: "Hello, this is how my voice sounds in Leafi.",
+        testFailed: "Could not play the test voice on this device.",
+      },
+      clearData: {
+        heading: "Delete my data",
+        description:
+          "Deletes your current message, favorites, custom words, passport, language, and settings from this phone.",
+        sharedLinksNotice:
+          "QR codes or links you already shared keep working because the data is inside the link.",
+        button: "Delete my data",
+        confirmTitle: "Delete all your Leafi data?",
+        confirmPreview:
+          "This will delete your message, favorites, custom words, passport, language, and settings from this phone. QR codes or links already shared will keep working.",
+        confirmAction: "Yes, delete all",
+        cancelAction: "Cancel",
+        clearedStatus:
+          "All your data was deleted and default settings were restored.",
+        clearFailedStatus:
+          "Defaults were restored on screen, but this phone did not allow clearing local storage.",
+      },
+      privacy: {
+        heading: "Privacy",
+        localOnly: "Everything you write stays saved only on this phone.",
+        noAccountsOrEmergency:
+          "There are no accounts or analytics, and Leafi is not an emergency service.",
+        systemVoices: "Voices are provided by your browser or phone system.",
+      },
     },
   },
 };

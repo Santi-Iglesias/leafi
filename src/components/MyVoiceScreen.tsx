@@ -10,6 +10,7 @@ import { MessageBar } from "@/components/MessageBar";
 import { VoiceMessageDialog } from "@/components/VoiceMessageDialog";
 import { WordBoard } from "@/components/WordBoard";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { useSettings } from "@/lib/SettingsProvider";
 import {
   isSpeechSupported,
   prepareSpeech,
@@ -61,6 +62,7 @@ type CustomWordModalState =
 
 export function MyVoiceScreen() {
   const { locale, dictionary } = useLocale();
+  const { settings } = useSettings();
   const [voiceState, setVoiceState] = useState<VoiceState>(
     createEmptyVoiceState,
   );
@@ -130,6 +132,8 @@ export function MyVoiceScreen() {
 
       // Speak synchronously inside the click gesture so iOS Safari allows audio output.
       const result = speak(text, locale, {
+        voiceId: settings.voiceByLocale[locale],
+        rate: settings.speechRate,
         onError: () => {
           setDialogMessage(text);
           setDialogSpeechUnavailable(true);
@@ -141,7 +145,7 @@ export function MyVoiceScreen() {
         setDialogSpeechUnavailable(true);
       }
     },
-    [locale],
+    [locale, settings.speechRate, settings.voiceByLocale],
   );
 
   const formattedMessage = formatMessage(voiceState.message, locale);
@@ -208,6 +212,8 @@ export function MyVoiceScreen() {
       return;
     }
     const result = speak(dialogMessage, locale, {
+      voiceId: settings.voiceByLocale[locale],
+      rate: settings.speechRate,
       onError: () => {
         setDialogSpeechUnavailable(true);
       },
@@ -497,7 +503,7 @@ export function MyVoiceScreen() {
             <p className="text-base font-bold text-ink break-words">
               {dictionary.voice.composer.editingFavoriteNotice}
             </p>
-            <div className="grid grid-cols-1 gap-2 min-[20rem]:grid-cols-2">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2">
               <BigButton
                 variant="primary"
                 disabled={isMessageEmpty}
@@ -530,11 +536,7 @@ export function MyVoiceScreen() {
 
         <section
           aria-label={dictionary.voice.composer.moreActionsLabel}
-          className={
-            editingFavoriteId === null
-              ? "grid grid-cols-1 gap-2 min-[20rem]:grid-cols-2 sm:grid-cols-3"
-              : "grid grid-cols-1 gap-2 min-[20rem]:grid-cols-2"
-          }
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2"
         >
           <BigButton
             variant="secondary"
@@ -557,7 +559,7 @@ export function MyVoiceScreen() {
               variant="secondary"
               disabled={isMessageEmpty}
               onClick={handleSaveAsFavorite}
-              className="w-full px-3 py-2 min-[20rem]:col-span-2 sm:col-span-1"
+              className="w-full px-3 py-2"
             >
               {dictionary.voice.composer.saveFavorite}
             </BigButton>

@@ -130,7 +130,7 @@ export function WordBoard({
                     >
                       {word.text}
                     </BigButton>
-                    <div className="grid grid-cols-1 gap-2 min-[20rem]:grid-cols-2">
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2">
                       <BigButton
                         variant="secondary"
                         onClick={(event) =>
@@ -158,7 +158,7 @@ export function WordBoard({
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-2.5 min-[20rem]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
+          <div className="leafi-large-stack leafi-large-stack-3 grid grid-cols-1 gap-2.5 min-[20rem]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
             {builtinWords.map((word) => {
               const label = dictionary.voice.words[word.id];
               const hasSymbol = word.symbolId !== null;

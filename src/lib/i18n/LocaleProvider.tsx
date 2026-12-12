@@ -26,6 +26,7 @@ interface LocaleContextValue {
   dictionary: Dictionary;
   setLocale: (next: Locale) => void;
   toggleLocale: () => void;
+  resetLocale: () => void;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -33,20 +34,26 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 export function LocaleProvider({ children }: { children: ReactNode }) {
   // Initialize with the default locale so static HTML and first client render match.
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const stored = readStoredLocale();
-    if (stored && stored !== DEFAULT_LOCALE) {
-      setLocaleState(stored);
-    }
+    const initialLocale = stored ?? DEFAULT_LOCALE;
+    setLocaleState(initialLocale);
+    document.documentElement.lang = initialLocale;
+    setIsLoaded(true);
   }, []);
 
   useEffect(() => {
+    if (!isLoaded) {
+      return;
+    }
     document.documentElement.lang = locale;
-  }, [locale]);
+  }, [locale, isLoaded]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
+    document.documentElement.lang = next;
     writeStoredLocale(next);
   }, []);
 
@@ -55,14 +62,22 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     setLocale(next);
   }, [locale, setLocale]);
 
+  const resetLocale = useCallback(() => {
+    setLocaleState(DEFAULT_LOCALE);
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = DEFAULT_LOCALE;
+    }
+  }, []);
+
   const value = useMemo<LocaleContextValue>(
     () => ({
       locale,
       dictionary: dictionaries[locale],
       setLocale,
       toggleLocale,
+      resetLocale,
     }),
-    [locale, setLocale, toggleLocale],
+    [locale, setLocale, toggleLocale, resetLocale],
   );
 
   return (

@@ -15,6 +15,7 @@ function normalizePathname(pathname: string | null): string {
 export function AppHeader() {
   const { dictionary, toggleLocale } = useLocale();
   const pathname = normalizePathname(usePathname());
+  const isSettingsPage = pathname === "/ajustes";
 
   const navItems = [
     { href: "/", label: dictionary.nav.speakNow },
@@ -23,27 +24,42 @@ export function AppHeader() {
   ] as const;
 
   return (
-    <header className="flex flex-col gap-2 sm:gap-3">
+    <header className="leafi-stable-chrome flex flex-col gap-2 sm:gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
           {dictionary.app.name}
         </p>
-        <BigButton
-          variant="secondary"
-          onClick={toggleLocale}
-          aria-label={dictionary.header.switchLanguageLabel}
-          className="px-4 py-2"
-        >
-          {dictionary.header.switchLanguage}
-        </BigButton>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <Link
+            href="/ajustes"
+            aria-current={isSettingsPage ? "page" : undefined}
+            className={[
+              "inline-flex min-h-16 min-w-0 max-w-full items-center justify-center rounded-xl border-2 px-3 py-2 text-center text-base leading-snug whitespace-normal break-words sm:px-4 sm:text-lg",
+              "focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus",
+              isSettingsPage
+                ? "border-primary bg-primary font-bold text-on-primary underline decoration-2 underline-offset-4"
+                : "border-border bg-surface font-semibold text-ink hover:bg-surface-hover active:bg-surface-hover",
+            ].join(" ")}
+          >
+            {dictionary.header.settings}
+          </Link>
+          <BigButton
+            variant="secondary"
+            onClick={toggleLocale}
+            aria-label={dictionary.header.switchLanguageLabel}
+            className="max-w-full px-3 py-2 sm:px-4"
+          >
+            {dictionary.header.switchLanguage}
+          </BigButton>
+        </div>
       </div>
 
       <nav aria-label={dictionary.nav.label}>
-        <ul className="grid grid-cols-1 gap-1.5 min-[20rem]:grid-cols-3 sm:gap-3">
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] gap-1.5 sm:gap-3">
           {navItems.map((item) => {
             const isCurrent = pathname === item.href;
             return (
-              <li key={item.href}>
+              <li key={item.href} className="min-w-0">
                 <Link
                   href={item.href}
                   aria-current={isCurrent ? "page" : undefined}

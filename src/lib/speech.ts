@@ -1,13 +1,17 @@
 import type { Locale } from "@/lib/i18n/dictionaries";
+import { SPEECH_RATE_VALUES, type SpeechRate } from "@/lib/settings";
 
 export interface SpeechVoiceLike {
   lang: string;
   localService: boolean;
   name?: string;
+  voiceURI?: string;
 }
 
 export interface SpeakOptions {
   onError?: () => void;
+  voiceId?: string | null;
+  rate?: SpeechRate;
 }
 
 export interface SpeakResult {
@@ -58,10 +62,78 @@ function getVoicePriority(lang: string, locale: Locale): number | null {
   return 1;
 }
 
+export function getVoiceId(voice: SpeechVoiceLike): string {
+  const uri = voice.voiceURI?.trim();
+  if (uri) {
+    return uri;
+  }
+  const name = voice.name?.trim();
+  if (name) {
+    return name;
+  }
+  return normalizeLangTag(voice.lang);
+}
+
+export function formatVoiceLabel(voice: SpeechVoiceLike): string {
+  const name = voice.name?.trim();
+  const lang = voice.lang.trim().replace(/_/g, "-");
+  if (name && lang && !name.toLowerCase().includes(lang.toLowerCase())) {
+    return `${name} (${lang})`;
+  }
+  return name || lang || getVoiceId(voice);
+}
+
+export function getVoicesForLocale<T extends SpeechVoiceLike>(
+  voices: readonly T[],
+  locale: Locale,
+): T[] {
+  const byId = new Map<string, T>();
+
+  for (const voice of voices) {
+    if (getVoicePriority(voice.lang, locale) === null) {
+      continue;
+    }
+    const id = getVoiceId(voice);
+    const existing = byId.get(id);
+    if (!existing || (voice.localService && !existing.localService)) {
+      byId.set(id, voice);
+    }
+  }
+
+  return Array.from(byId.values()).sort((a, b) => {
+    const priorityA =
+      getVoicePriority(a.lang, locale) ?? Number.POSITIVE_INFINITY;
+    const priorityB =
+      getVoicePriority(b.lang, locale) ?? Number.POSITIVE_INFINITY;
+    if (priorityA !== priorityB) {
+      return priorityA - priorityB;
+    }
+    if (a.localService !== b.localService) {
+      return a.localService ? -1 : 1;
+    }
+    const nameA = a.name?.trim() || getVoiceId(a);
+    const nameB = b.name?.trim() || getVoiceId(b);
+    return nameA.localeCompare(nameB);
+  });
+}
+
 export function selectVoice<T extends SpeechVoiceLike>(
   voices: readonly T[],
   locale: Locale,
+  preferredVoiceId?: string | null,
 ): T | null {
+  const normalizedPreferred = preferredVoiceId?.trim() || null;
+  if (normalizedPreferred) {
+    const matched = voices.find(
+      (voice) =>
+        getVoicePriority(voice.lang, locale) !== null &&
+        getVoiceId(voice) === normalizedPreferred,
+    );
+    if (matched) {
+      return matched;
+    }
+  }
+
   let bestVoice: T | null = null;
   let bestPriority = Number.POSITIVE_INFINITY;
 
@@ -109,22 +181,32 @@ function refreshVoices(synth: SpeechSynthesis): SpeechSynthesisVoice[] {
     if (voices.length > 0) {
       cachedVoices = voices;
     }
-    return cachedVoices;
+    return [...cachedVoices];
   } catch {
-    return cachedVoices;
+    return [...cachedVoices];
   }
 }
 
-export function prepareSpeech(): () => void {
+export function getAvailableVoices(): SpeechSynthesisVoice[] {
+  const synth = getSpeechSynthesis();
+  if (!synth) {
+    return [];
+  }
+  return refreshVoices(synth);
+}
+
+export function subscribeVoices(
+  listener: (voices: SpeechSynthesisVoice[]) => void,
+): () => void {
   const synth = getSpeechSynthesis();
   if (!synth) {
     return () => {};
   }
 
-  refreshVoices(synth);
+  listener(refreshVoices(synth));
 
   const handleVoicesChanged = () => {
-    refreshVoices(synth);
+    listener(refreshVoices(synth));
   };
 
   if (typeof synth.addEventListener === "function") {
@@ -135,12 +217,24 @@ export function prepareSpeech(): () => void {
   }
 
   const previousHandler = synth.onvoiceschanged;
-  synth.onvoiceschanged = handleVoicesChanged;
+  const wrappedHandler: (this: SpeechSynthesis, ev: Event) => void = function (
+    event,
+  ) {
+    if (typeof previousHandler === "function") {
+      previousHandler.call(this, event);
+    }
+    handleVoicesChanged();
+  };
+  synth.onvoiceschanged = wrappedHandler;
   return () => {
-    if (synth.onvoiceschanged === handleVoicesChanged) {
+    if (synth.onvoiceschanged === wrappedHandler) {
       synth.onvoiceschanged = previousHandler;
     }
   };
+}
+
+export function prepareSpeech(): () => void {
+  return subscribeVoices(() => {});
 }
 
 export function stopSpeaking(): void {
@@ -180,8 +274,10 @@ export function speak(
 
     const utterance = new window.SpeechSynthesisUtterance(text);
     const voices = refreshVoices(synth);
-    const voice = selectVoice(voices, locale);
+    const voice = selectVoice(voices, locale, options?.voiceId);
     const fallbackLang = getDefaultSpeechLang(locale);
+    const rateKey = options?.rate ?? "normal";
+    utterance.rate = SPEECH_RATE_VALUES[rateKey];
 
     if (voice) {
       utterance.voice = voice;

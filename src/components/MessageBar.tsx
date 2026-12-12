@@ -48,7 +48,7 @@ export function MessageBar({
       ref={composerRef}
       tabIndex={-1}
       aria-label={dictionary.voice.composer.sectionLabel}
-      className="sticky top-0 z-20 -mx-3 flex min-w-0 flex-col gap-2 border-b-2 border-border bg-canvas px-3 py-1.5 focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[-0.1875rem] focus-visible:outline-focus sm:-mx-6 sm:px-6 sm:py-2.5"
+      className="leafi-stable-chrome sticky top-0 z-20 -mx-[0.75rem] flex min-w-0 flex-col gap-2 border-b-2 border-border bg-canvas px-3 py-1.5 focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[-0.1875rem] focus-visible:outline-focus sm:-mx-[1.5rem] sm:px-6 sm:py-2.5"
     >
       <div className="min-w-0 rounded-xl border-2 border-border bg-surface">
         <p className="sr-only" aria-live="polite" aria-atomic="true">
@@ -94,7 +94,7 @@ export function MessageBar({
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-2 min-[20rem]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="leafi-message-actions grid grid-cols-1 gap-2 min-[20rem]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <button
           type="button"
           disabled={isEmpty}

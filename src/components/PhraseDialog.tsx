@@ -111,7 +111,7 @@ export function PhraseDialog({
             className={
               speechUnavailable
                 ? "grid w-full grid-cols-1 gap-3"
-                : "grid w-full grid-cols-1 gap-3 min-[22rem]:grid-cols-2"
+                : "grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3"
             }
           >
             {!speechUnavailable ? (

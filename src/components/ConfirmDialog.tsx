@@ -73,7 +73,7 @@ export function ConfirmDialog({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 min-[20rem]:grid-cols-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3">
             <BigButton
               variant="primary"
               onClick={onConfirm}

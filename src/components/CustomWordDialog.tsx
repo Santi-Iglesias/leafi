@@ -127,7 +127,7 @@ export function CustomWordDialog({
             ) : null}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 min-[20rem]:grid-cols-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3">
             <BigButton type="submit" variant="primary" className="w-full">
               {dictionary.voice.customWords.save}
             </BigButton>

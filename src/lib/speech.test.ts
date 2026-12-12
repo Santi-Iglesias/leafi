@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  formatVoiceLabel,
   getDefaultSpeechLang,
+  getVoiceId,
+  getVoicesForLocale,
   normalizeLangTag,
   selectVoice,
   type SpeechVoiceLike,
@@ -10,8 +13,9 @@ function voice(
   lang: string,
   localService = true,
   name = lang,
+  voiceURI?: string,
 ): SpeechVoiceLike {
-  return { lang, localService, name };
+  return voiceURI ? { lang, localService, name, voiceURI } : { lang, localService, name };
 }
 
 describe("normalizeLangTag", () => {
@@ -145,5 +149,85 @@ describe("selectVoice", () => {
       expect(selectVoice([], "en")).toBeNull();
       expect(selectVoice([voice("es-AR"), voice("pt-BR")], "en")).toBeNull();
     });
+  });
+
+  describe("preferred voice selection (saved, missing, automatic)", () => {
+    const mixedVoices = [
+      voice("es-AR", true, "Elena", "uri-es-ar-elena"),
+      voice("es-ES", false, "Lucía", "uri-es-es-lucia"),
+      voice("es-MX", true, "Paulina", "uri-es-mx-paulina"),
+      voice("en-US", true, "Samantha", "uri-en-us-samantha"),
+      voice("en-GB", false, "Daniel", "uri-en-gb-daniel"),
+    ];
+
+    it("uses the saved voice when it exists on the device for the current locale", () => {
+      expect(selectVoice(mixedVoices, "es", "uri-es-es-lucia")?.name).toBe(
+        "Lucía",
+      );
+      expect(selectVoice(mixedVoices, "en", "uri-en-gb-daniel")?.name).toBe(
+        "Daniel",
+      );
+    });
+
+    it("falls back to automatic selection when the saved voice is missing", () => {
+      expect(
+        selectVoice(mixedVoices, "es", "uri-deleted-voice")?.name,
+      ).toBe("Elena");
+      expect(
+        selectVoice(mixedVoices, "en", "uri-deleted-voice")?.name,
+      ).toBe("Samantha");
+    });
+
+    it("ignores a saved voice that belongs to another locale and uses automatic selection", () => {
+      expect(
+        selectVoice(mixedVoices, "es", "uri-en-us-samantha")?.name,
+      ).toBe("Elena");
+      expect(
+        selectVoice(mixedVoices, "en", "uri-es-ar-elena")?.name,
+      ).toBe("Samantha");
+    });
+
+    it("uses automatic selection when preferred voice is null, undefined, or blank", () => {
+      expect(selectVoice(mixedVoices, "es", null)?.name).toBe("Elena");
+      expect(selectVoice(mixedVoices, "es", undefined)?.name).toBe("Elena");
+      expect(selectVoice(mixedVoices, "es", "   ")?.name).toBe("Elena");
+      expect(selectVoice(mixedVoices, "en", null)?.name).toBe("Samantha");
+    });
+  });
+});
+
+describe("getVoiceId, formatVoiceLabel, and getVoicesForLocale", () => {
+  it("uses voiceURI when present, falling back to name and normalized lang", () => {
+    expect(getVoiceId(voice("es-AR", true, "Elena", "uri-elena"))).toBe(
+      "uri-elena",
+    );
+    expect(getVoiceId(voice("es-AR", true, "Elena"))).toBe("Elena");
+    expect(getVoiceId({ lang: "es_AR", localService: true })).toBe("es-ar");
+  });
+
+  it("formats readable voice labels with language tags", () => {
+    expect(formatVoiceLabel(voice("es_AR", true, "Elena"))).toBe(
+      "Elena (es-AR)",
+    );
+    expect(formatVoiceLabel(voice("en-US", true, "English en-US"))).toBe(
+      "English en-US",
+    );
+  });
+
+  it("filters voices for the locale, deduplicates IDs, and sorts preferred local voices first", () => {
+    const voices = [
+      voice("en-US", true, "Samantha", "uri-en"),
+      voice("es-ES", false, "Lucía", "uri-es-es"),
+      voice("es-AR", false, "Elena Remote", "uri-elena"),
+      voice("es-AR", true, "Elena Local", "uri-elena"),
+      voice("es-MX", true, "Paulina", "uri-es-mx"),
+    ];
+
+    const spanish = getVoicesForLocale(voices, "es");
+    expect(spanish.map((item) => item.name)).toEqual([
+      "Elena Local",
+      "Paulina",
+      "Lucía",
+    ]);
   });
 });

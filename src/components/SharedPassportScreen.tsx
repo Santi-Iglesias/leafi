@@ -52,7 +52,7 @@ export function SharedPassportScreen() {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-3 py-3 sm:px-6 sm:py-5">
-      <header className="flex flex-wrap items-center justify-between gap-2">
+      <header className="leafi-stable-chrome flex flex-wrap items-center justify-between gap-2">
         <p className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
           {dictionary.app.name}
         </p>

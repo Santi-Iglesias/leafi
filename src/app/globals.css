@@ -14,7 +14,14 @@
   --color-leafi-focus: #8a4b08;
 }
 
-/* Prepared for a future high-contrast mode toggle (not rendered in step 1). */
+html[data-text-size="large"] {
+  font-size: 125%;
+}
+
+html[data-text-size="xlarge"] {
+  font-size: 150%;
+}
+
 html[data-contrast="high"] {
   --color-leafi-bg: #ffffff;
   --color-leafi-surface: #ffffff;
@@ -52,6 +59,7 @@ html[data-contrast="high"] {
     color: var(--color-leafi-text);
     font-family: var(--font-sans);
     line-height: 1.5;
+    overflow-x: clip;
   }
 
   body {
@@ -59,10 +67,65 @@ html[data-contrast="high"] {
     min-height: 100dvh;
     background-color: var(--color-leafi-bg);
     color: var(--color-leafi-text);
+    overflow-x: clip;
   }
 
   :focus-visible {
     outline: 0.1875rem solid var(--color-leafi-focus);
     outline-offset: 0.1875rem;
+  }
+}
+
+html[data-contrast="high"] :focus-visible {
+  outline-width: 0.25rem;
+  outline-style: solid;
+  outline-color: var(--color-leafi-focus);
+}
+
+html[data-contrast="high"] button:disabled {
+  border-style: dashed;
+}
+
+/* Collapse dense multi-column grids on narrow screens when text size is enlarged so 320px viewports never scroll horizontally. */
+html[data-text-size="large"] .leafi-large-stack,
+html[data-text-size="xlarge"] .leafi-large-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+  html[data-text-size="large"] .leafi-large-stack,
+  html[data-text-size="xlarge"] .leafi-large-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  html[data-text-size="large"] .leafi-large-stack-3,
+  html[data-text-size="xlarge"] .leafi-large-stack-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Keep header, navigation, and sticky composer spacing near normal size while text scales in rem and boxes grow only to fit it. */
+html[data-text-size="large"] .leafi-stable-chrome {
+  --spacing: max(4px, calc(0.25rem / 1.25));
+}
+
+html[data-text-size="xlarge"] .leafi-stable-chrome {
+  --spacing: max(4px, calc(0.25rem / 1.5));
+}
+
+/* Keep sticky composer actions side-by-side from 320px up when text is enlarged so the bar stays compact with equal width for both labels. */
+@media (min-width: 20rem) {
+  html[data-text-size="large"] .leafi-message-actions,
+  html[data-text-size="xlarge"] .leafi-message-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 40rem) {
+  html[data-text-size="large"] .leafi-message-actions,
+  html[data-text-size="xlarge"] .leafi-message-actions {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }

@@ -12,6 +12,7 @@ import {
   type PainIntensity,
   type PhraseId,
 } from "@/lib/phrases";
+import { useSettings } from "@/lib/SettingsProvider";
 import {
   isSpeechSupported,
   prepareSpeech,
@@ -21,6 +22,7 @@ import {
 
 export function SpeakNowScreen() {
   const { locale, dictionary } = useLocale();
+  const { settings } = useSettings();
   const [activePhraseId, setActivePhraseId] = useState<PhraseId | null>(null);
   const [painIntensity, setPainIntensity] = useState<PainIntensity | null>(
     null,
@@ -46,6 +48,8 @@ export function SpeakNowScreen() {
       setSpeechUnavailable(false);
       // Speak synchronously inside the click gesture so iOS Safari allows audio output.
       const result = speak(text, locale, {
+        voiceId: settings.voiceByLocale[locale],
+        rate: settings.speechRate,
         onError: () => {
           setSpeechUnavailable(true);
         },
@@ -55,7 +59,7 @@ export function SpeakNowScreen() {
         setSpeechUnavailable(true);
       }
     },
-    [locale],
+    [locale, settings.speechRate, settings.voiceByLocale],
   );
 
   const handlePhraseClick = (
@@ -107,7 +111,7 @@ export function SpeakNowScreen() {
       <main className="flex-1">
         <h1 className="sr-only">{dictionary.nav.speakNow}</h1>
         <section aria-label={dictionary.speakNow.phrasesLabel}>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+          <div className="leafi-large-stack leafi-large-stack-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
             {PHRASE_IDS.map((phraseId) => {
               const isHelp = phraseId === "help";
               return (

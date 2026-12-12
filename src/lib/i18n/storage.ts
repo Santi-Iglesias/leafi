@@ -1,6 +1,6 @@
 import type { Locale } from "./dictionaries";
 
-const LOCALE_STORAGE_KEY = "leafi.locale";
+export const LOCALE_STORAGE_KEY = "leafi.locale";
 
 export function isLocale(value: unknown): value is Locale {
   return value === "es" || value === "en";
