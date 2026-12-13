@@ -19,6 +19,7 @@ export function AppHeader() {
   const navItems = [
     { href: "/", label: dictionary.nav.speakNow },
     { href: "/voz", label: dictionary.nav.myVoice },
+    { href: "/pasaporte", label: dictionary.nav.passport },
   ] as const;
 
   return (
@@ -38,7 +39,7 @@ export function AppHeader() {
       </div>
 
       <nav aria-label={dictionary.nav.label}>
-        <ul className="grid grid-cols-1 gap-2 min-[20rem]:grid-cols-2 sm:gap-3">
+        <ul className="grid grid-cols-1 gap-1.5 min-[20rem]:grid-cols-3 sm:gap-3">
           {navItems.map((item) => {
             const isCurrent = pathname === item.href;
             return (
@@ -47,7 +48,7 @@ export function AppHeader() {
                   href={item.href}
                   aria-current={isCurrent ? "page" : undefined}
                   className={[
-                    "inline-flex min-h-16 w-full min-w-0 items-center justify-center rounded-xl border-2 px-3 py-2 text-center text-base leading-snug whitespace-normal break-words sm:text-lg",
+                    "inline-flex min-h-16 w-full min-w-0 items-center justify-center rounded-xl border-2 px-1.5 py-2 text-center text-base leading-snug whitespace-normal break-words sm:px-3 sm:text-lg",
                     "focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus",
                     isCurrent
                       ? "border-primary bg-primary font-bold text-on-primary underline decoration-2 underline-offset-4"

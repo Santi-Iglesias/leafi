@@ -1,3 +1,8 @@
+import type {
+  PassportField,
+  PassportSignalField,
+  PassportSuggestionField,
+} from "@/lib/passport";
 import type { PainIntensity, PhraseId } from "@/lib/phrases";
 import type { BuiltinWordId, CategoryId } from "@/lib/vocabulary";
 
@@ -19,6 +24,7 @@ export interface Dictionary {
     label: string;
     speakNow: string;
     myVoice: string;
+    passport: string;
   };
   phrases: Record<PhraseId, string>;
   pain: {
@@ -108,6 +114,67 @@ export interface Dictionary {
       licenseName: string;
     };
   };
+  passport: {
+    pageTitle: string;
+    sharedPageTitle: string;
+    intro: string;
+    privacyNotice: string;
+    storageUnavailable: string;
+    formSectionLabel: string;
+    fields: Record<
+      PassportField,
+      {
+        label: string;
+        example: string;
+      }
+    >;
+    suggestionsGroupLabel: string;
+    suggestions: Record<PassportSuggestionField, readonly string[]>;
+    charactersLimitSeparator: string;
+    clear: {
+      button: string;
+      confirmTitle: string;
+      confirmPreview: string;
+      confirmAction: string;
+      cancelAction: string;
+      clearedStatus: string;
+    };
+    preview: {
+      heading: string;
+      empty: string;
+    };
+    view: {
+      defaultHeading: string;
+      avoidBadge: string;
+      signalsHeading: string;
+      signalLabels: Record<PassportSignalField, string>;
+    };
+    share: {
+      heading: string;
+      warning: string;
+      generateButton: string;
+      emptyHint: string;
+      qrLabel: string;
+      viewFullscreen: string;
+      copyLink: string;
+      copiedStatus: string;
+      manualCopyNotice: string;
+      manualCopyLabel: string;
+      qrTooLongError: string;
+      fullscreenTitle: string;
+      fullscreenHint: string;
+      fullscreenBack: string;
+    };
+    shared: {
+      reading: string;
+      errorHeading: string;
+      errorMissing: string;
+      errorUnsupportedVersion: string;
+      errorInvalid: string;
+      createMine: string;
+    };
+    dismissStatus: string;
+  };
 }
 
 export const dictionaries: Record<Locale, Dictionary> = {
@@ -126,6 +193,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       label: "Pantallas de Leafi",
       speakNow: "Hablar ya",
       myVoice: "Mi voz",
+      passport: "Pasaporte",
     },
     phrases: {
       help: "Necesito ayuda",
@@ -292,6 +360,132 @@ export const dictionaries: Record<Locale, Dictionary> = {
         licenseName: "CC BY-SA 4.0",
       },
     },
+    passport: {
+      pageTitle: "Mi forma de comunicarme",
+      sharedPageTitle: "Pasaporte de comunicación",
+      intro:
+        "Completá solo lo que quieras compartir. Se guarda en este teléfono mientras escribís.",
+      privacyNotice:
+        "No escribas diagnósticos, documentos, direcciones ni teléfonos.",
+      storageUnavailable:
+        "Este teléfono no permite guardar los cambios. Podés completar y generar el QR, pero al cerrar no se guardará.",
+      formSectionLabel: "Datos del pasaporte",
+      fields: {
+        name: {
+          label: "Cómo llamarme",
+          example: "Ejemplo: Sofi",
+        },
+        prefer: {
+          label: "Cómo prefiero que me hablen",
+          example: "Ejemplo: Frases cortas. Dame tiempo para responder.",
+        },
+        helps: {
+          label: "Qué me ayuda",
+          example: "Ejemplo: Mostrame opciones o escribime.",
+        },
+        avoid: {
+          label: "Qué conviene evitar",
+          example: "Ejemplo: No hables por mí ni me apures.",
+        },
+        yes: {
+          label: 'Cómo digo "sí"',
+          example: "Ejemplo: Asiento con la cabeza",
+        },
+        no: {
+          label: 'Cómo digo "no"',
+          example: "Ejemplo: Muevo la cabeza o levanto la mano",
+        },
+        dontKnow: {
+          label: 'Cómo digo "no sé"',
+          example: "Ejemplo: Levanto los hombros",
+        },
+        pause: {
+          label: "Cómo pido una pausa",
+          example: "Ejemplo: Levanto la palma abierta",
+        },
+        note: {
+          label: "Una nota",
+          example: "Ejemplo: Uso este teléfono para comunicarme.",
+        },
+      },
+      suggestionsGroupLabel: "Sugerencias para agregar",
+      suggestions: {
+        prefer: [
+          "Frases cortas",
+          "Una pregunta a la vez",
+          "Dame tiempo para responder",
+          "Lenguaje directo",
+        ],
+        helps: [
+          "Mostrame opciones",
+          "Escribime",
+          "Dejame señalar",
+          "Confirmá que me entendiste",
+        ],
+        avoid: [
+          "No hables por mí",
+          "No me apures",
+          "No hagas varias preguntas juntas",
+          "No asumas que no entiendo",
+        ],
+      },
+      charactersLimitSeparator: "/",
+      clear: {
+        button: "Borrar pasaporte",
+        confirmTitle: "¿Borrar el pasaporte?",
+        confirmPreview:
+          "Se borrarán todos los campos guardados en este teléfono.",
+        confirmAction: "Borrar",
+        cancelAction: "Cancelar",
+        clearedStatus: "Pasaporte borrado.",
+      },
+      preview: {
+        heading: "Vista previa",
+        empty:
+          "Completá al menos un campo para ver cómo lo leerá la otra persona.",
+      },
+      view: {
+        defaultHeading: "Mi forma de comunicarme",
+        avoidBadge: "Importante",
+        signalsHeading: "Mis señales",
+        signalLabels: {
+          yes: "Sí",
+          no: "No",
+          dontKnow: "No sé",
+          pause: "Pausa",
+        },
+      },
+      share: {
+        heading: "Compartir con QR o link",
+        warning:
+          "Cualquiera que tenga este QR o link puede leer lo que escribiste. No se puede revocar ni vence.",
+        generateButton: "Entiendo, generar QR",
+        emptyHint: "Completá al menos un campo para poder generar el QR.",
+        qrLabel: "Código QR del pasaporte de comunicación",
+        viewFullscreen: "Ver en pantalla completa",
+        copyLink: "Copiar link",
+        copiedStatus: "Link copiado.",
+        manualCopyNotice:
+          "No se pudo copiar automáticamente. Copiá este link a mano:",
+        manualCopyLabel: "Link del pasaporte para copiar",
+        qrTooLongError:
+          "El contenido es demasiado largo para generar el QR. Acortá algún campo e intentá de nuevo.",
+        fullscreenTitle: "Código QR para escanear",
+        fullscreenHint: "Mostrá esta pantalla para que escaneen el código.",
+        fullscreenBack: "Volver",
+      },
+      shared: {
+        reading: "Abriendo pasaporte...",
+        errorHeading: "No se pudo abrir este pasaporte",
+        errorMissing: "Este link no contiene datos de pasaporte para mostrar.",
+        errorUnsupportedVersion:
+          "Este pasaporte usa una versión que esta página no puede leer.",
+        errorInvalid:
+          "Este link está incompleto o dañado y no se pudo leer el pasaporte.",
+        createMine: "Crear el mío",
+      },
+      dismissStatus: "Cerrar",
+    },
   },
   en: {
     app: {
@@ -308,6 +502,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       label: "Leafi screens",
       speakNow: "Speak now",
       myVoice: "My voice",
+      passport: "Passport",
     },
     phrases: {
       help: "I need help",
@@ -472,6 +667,132 @@ export const dictionaries: Record<Locale, Dictionary> = {
         authorSeparator: " © Steve Lee, ",
         licenseName: "CC BY-SA 4.0",
       },
+    },
+    passport: {
+      pageTitle: "How I communicate",
+      sharedPageTitle: "Communication passport",
+      intro:
+        "Fill in only what you want to share. It saves on this phone as you type.",
+      privacyNotice:
+        "Do not write diagnoses, ID numbers, addresses, or phone numbers.",
+      storageUnavailable:
+        "This phone cannot save changes. You can still fill this in and generate the QR, but it will not be saved when you close it.",
+      formSectionLabel: "Passport details",
+      fields: {
+        name: {
+          label: "What to call me",
+          example: "Example: Sam",
+        },
+        prefer: {
+          label: "How I prefer to be spoken to",
+          example: "Example: Short sentences. Give me time to answer.",
+        },
+        helps: {
+          label: "What helps me",
+          example: "Example: Show me options or write it down.",
+        },
+        avoid: {
+          label: "What to avoid",
+          example: "Example: Don't speak for me or rush me.",
+        },
+        yes: {
+          label: 'How I say "yes"',
+          example: "Example: I nod my head",
+        },
+        no: {
+          label: 'How I say "no"',
+          example: "Example: I shake my head or raise my hand",
+        },
+        dontKnow: {
+          label: 'How I say "I don\'t know"',
+          example: "Example: I shrug my shoulders",
+        },
+        pause: {
+          label: "How I ask for a break",
+          example: "Example: I hold up an open palm",
+        },
+        note: {
+          label: "A note",
+          example: "Example: I use this phone to communicate.",
+        },
+      },
+      suggestionsGroupLabel: "Suggestions to add",
+      suggestions: {
+        prefer: [
+          "Short sentences",
+          "One question at a time",
+          "Give me time to answer",
+          "Plain language",
+        ],
+        helps: [
+          "Show me options",
+          "Write it down",
+          "Let me point",
+          "Check that you understood me",
+        ],
+        avoid: [
+          "Don't speak for me",
+          "Don't rush me",
+          "Don't ask several questions at once",
+          "Don't assume I don't understand",
+        ],
+      },
+      charactersLimitSeparator: "/",
+      clear: {
+        button: "Clear passport",
+        confirmTitle: "Clear passport?",
+        confirmPreview:
+          "All fields saved on this phone will be deleted.",
+        confirmAction: "Clear",
+        cancelAction: "Cancel",
+        clearedStatus: "Passport cleared.",
+      },
+      preview: {
+        heading: "Preview",
+        empty:
+          "Fill in at least one field to see how the other person will read it.",
+      },
+      view: {
+        defaultHeading: "How I communicate",
+        avoidBadge: "Important",
+        signalsHeading: "My signals",
+        signalLabels: {
+          yes: "Yes",
+          no: "No",
+          dontKnow: "I don't know",
+          pause: "Break",
+        },
+      },
+      share: {
+        heading: "Share with QR or link",
+        warning:
+          "Anyone with this QR or link can read what you wrote. It cannot be revoked and does not expire.",
+        generateButton: "I understand, generate QR",
+        emptyHint: "Fill in at least one field before generating a QR.",
+        qrLabel: "Communication passport QR code",
+        viewFullscreen: "View full screen",
+        copyLink: "Copy link",
+        copiedStatus: "Link copied.",
+        manualCopyNotice:
+          "Could not copy automatically. Copy this link manually:",
+        manualCopyLabel: "Passport link to copy",
+        qrTooLongError:
+          "The content is too long to generate a QR code. Shorten a field and try again.",
+        fullscreenTitle: "QR code to scan",
+        fullscreenHint: "Show this screen so someone can scan the code.",
+        fullscreenBack: "Back",
+      },
+      shared: {
+        reading: "Opening passport...",
+        errorHeading: "Could not open this passport",
+        errorMissing: "This link does not contain passport data to display.",
+        errorUnsupportedVersion:
+          "This passport uses a version that this page cannot read.",
+        errorInvalid:
+          "This link is incomplete or damaged, so the passport could not be read.",
+        createMine: "Create my own",
+      },
+      dismissStatus: "Close",
     },
   },
 };
