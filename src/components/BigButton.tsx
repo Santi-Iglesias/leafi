@@ -21,8 +21,8 @@ export function BigButton({
   ...props
 }: BigButtonProps) {
   const classes = [
-    "inline-flex min-h-16 items-center justify-center rounded-xl border-2 px-6 py-4",
-    "text-center text-lg font-semibold leading-snug whitespace-normal break-words",
+    "inline-flex min-h-16 min-w-0 items-center justify-center rounded-xl border-2 px-4 py-3 sm:px-5 sm:py-3.5",
+    "text-center text-base font-semibold leading-snug whitespace-normal break-words sm:text-lg",
     "cursor-pointer disabled:cursor-not-allowed disabled:opacity-60",
     "focus-visible:outline-[0.1875rem] focus-visible:outline-offset-[0.1875rem] focus-visible:outline-focus",
     VARIANT_CLASSES[variant],

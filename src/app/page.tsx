@@ -1,5 +1,5 @@
-import { HomePlaceholder } from "@/components/HomePlaceholder";
+import { SpeakNowScreen } from "@/components/SpeakNowScreen";
 
 export default function HomePage() {
-  return <HomePlaceholder />;
+  return <SpeakNowScreen />;
 }

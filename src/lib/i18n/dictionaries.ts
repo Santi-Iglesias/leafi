@@ -1,3 +1,5 @@
+import type { PainIntensity, PhraseId } from "@/lib/phrases";
+
 export type Locale = "es" | "en";
 
 export const DEFAULT_LOCALE: Locale = "es";
@@ -8,9 +10,22 @@ export interface Dictionary {
     tagline: string;
     description: string;
   };
-  home: {
-    buildingNotice: string;
+  header: {
     switchLanguage: string;
+    switchLanguageLabel: string;
+  };
+  phrases: Record<PhraseId, string>;
+  pain: {
+    groupLabel: string;
+    intensities: Record<PainIntensity, string>;
+    phrases: Record<PainIntensity, string>;
+  };
+  speakNow: {
+    phrasesLabel: string;
+    repeat: string;
+    back: string;
+    speechUnavailable: string;
+    disclaimer: string;
   };
 }
 
@@ -22,10 +37,44 @@ export const dictionaries: Record<Locale, Dictionary> = {
       description:
         "Comunicador accesible con frases grandes con voz, tablero de pictogramas y pasaporte de comunicación por QR.",
     },
-    home: {
-      buildingNotice:
-        "Estamos construyendo Leafi para que puedas comunicarte desde tu celular. Muy pronto vas a poder usarlo acá.",
-      switchLanguage: "Cambiar a inglés (English)",
+    header: {
+      switchLanguage: "English",
+      switchLanguageLabel: "English — cambiar idioma a inglés",
+    },
+    phrases: {
+      help: "Necesito ayuda",
+      pain: "Tengo dolor",
+      cold: "Tengo frío",
+      hot: "Tengo calor",
+      thirsty: "Tengo sed",
+      bathroom: "Necesito ir al baño",
+      uncomfortable: "Algo me molesta",
+      rest: "Necesito descansar",
+      notUnderstood: "No entendí",
+      moreTime: "Necesito más tiempo",
+      question: "Quiero hacer una pregunta",
+    },
+    pain: {
+      groupLabel: "Intensidad del dolor (opcional)",
+      intensities: {
+        mild: "Un poco",
+        moderate: "Bastante",
+        severe: "Mucho",
+      },
+      phrases: {
+        mild: "Tengo un poco de dolor",
+        moderate: "Tengo bastante dolor",
+        severe: "Tengo mucho dolor",
+      },
+    },
+    speakNow: {
+      phrasesLabel: "Frases para hablar ya",
+      repeat: "Repetir",
+      back: "Volver",
+      speechUnavailable:
+        "Este teléfono no puede leer en voz alta. Mostrá la pantalla.",
+      disclaimer:
+        "Leafi ayuda a comunicarse. No es un servicio de emergencia ni una evaluación médica.",
     },
   },
   en: {
@@ -35,10 +84,43 @@ export const dictionaries: Record<Locale, Dictionary> = {
       description:
         "Accessible communicator with large spoken phrases, a symbol board, and a QR communication passport.",
     },
-    home: {
-      buildingNotice:
-        "We are building Leafi so you can communicate from your phone. You will be able to use it here very soon.",
-      switchLanguage: "Switch to Spanish (Español)",
+    header: {
+      switchLanguage: "Español",
+      switchLanguageLabel: "Español — switch language to Spanish",
+    },
+    phrases: {
+      help: "I need help",
+      pain: "I am in pain",
+      cold: "I am cold",
+      hot: "I am hot",
+      thirsty: "I am thirsty",
+      bathroom: "I need to use the bathroom",
+      uncomfortable: "Something is bothering me",
+      rest: "I need to rest",
+      notUnderstood: "I did not understand",
+      moreTime: "I need more time",
+      question: "I want to ask a question",
+    },
+    pain: {
+      groupLabel: "Pain intensity (optional)",
+      intensities: {
+        mild: "A little",
+        moderate: "Quite a lot",
+        severe: "A lot",
+      },
+      phrases: {
+        mild: "I am in a little pain",
+        moderate: "I am in quite a lot of pain",
+        severe: "I am in a lot of pain",
+      },
+    },
+    speakNow: {
+      phrasesLabel: "Phrases to speak now",
+      repeat: "Repeat",
+      back: "Back",
+      speechUnavailable: "This phone cannot read aloud. Show the screen.",
+      disclaimer:
+        "Leafi helps you communicate. It is not an emergency service or a medical assessment.",
     },
   },
 };
