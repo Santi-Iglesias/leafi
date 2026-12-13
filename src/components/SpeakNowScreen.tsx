@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AppHeader } from "@/components/AppHeader";
 import { BigButton } from "@/components/BigButton";
 import { PhraseDialog } from "@/components/PhraseDialog";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -19,7 +20,7 @@ import {
 } from "@/lib/speech";
 
 export function SpeakNowScreen() {
-  const { locale, dictionary, toggleLocale } = useLocale();
+  const { locale, dictionary } = useLocale();
   const [activePhraseId, setActivePhraseId] = useState<PhraseId | null>(null);
   const [painIntensity, setPainIntensity] = useState<PainIntensity | null>(
     null,
@@ -100,23 +101,13 @@ export function SpeakNowScreen() {
     : "";
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-3 px-3 py-3 sm:gap-5 sm:px-6 sm:py-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-          {dictionary.app.name}
-        </h1>
-        <BigButton
-          variant="secondary"
-          onClick={toggleLocale}
-          aria-label={dictionary.header.switchLanguageLabel}
-        >
-          {dictionary.header.switchLanguage}
-        </BigButton>
-      </header>
+    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-5">
+      <AppHeader />
 
       <main className="flex-1">
+        <h1 className="sr-only">{dictionary.nav.speakNow}</h1>
         <section aria-label={dictionary.speakNow.phrasesLabel}>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
             {PHRASE_IDS.map((phraseId) => {
               const isHelp = phraseId === "help";
               return (
@@ -126,7 +117,11 @@ export function SpeakNowScreen() {
                   onClick={(event) =>
                     handlePhraseClick(phraseId, event.currentTarget)
                   }
-                  className={isHelp ? "col-span-full w-full" : "w-full"}
+                  className={
+                    isHelp
+                      ? "col-span-full w-full px-3 py-2 sm:px-5 sm:py-3.5"
+                      : "w-full px-2.5 py-2 sm:px-5 sm:py-3.5"
+                  }
                 >
                   {dictionary.phrases[phraseId]}
                 </BigButton>

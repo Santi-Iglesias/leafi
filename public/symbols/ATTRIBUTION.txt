@@ -1,0 +1,40 @@
+﻿Pictogramas: Mulberry Symbols (https://mulberrysymbols.org)
+Copyright 2018-2026 Steve Lee
+Licencia: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Cambios: solo se renombraron los archivos.
+
+Archivo en esta carpeta = archivo original
+food.svg = food.svg
+drink.svg = drink.svg
+toilet.svg = toilet.svg
+sleep.svg = sleep_male_,_to.svg
+rest.svg = rest_,_to.svg
+shower.svg = shower.svg
+blanket.svg = blanket.svg
+happy.svg = happy_lady.svg
+sad.svg = sad_man.svg
+angry.svg = angry_man.svg
+worried.svg = worried_lady.svg
+afraid.svg = afraid_man.svg
+family.svg = family.svg
+mum.svg = mum_parent.svg
+dad.svg = dad_parent.svg
+nurse.svg = nurse_1a.svg
+doctor.svg = doctor_1a.svg
+teacher.svg = teacher_1a.svg
+walk.svg = walk_,_to.svg
+play.svg = play_,_to.svg
+read.svg = read_book_,_to.svg
+music.svg = music.svg
+outside.svg = outside.svg
+medicine.svg = medicine.svg
+thermometer.svg = thermometer.svg
+headache.svg = headache.svg
+stomachache.svg = stomach_ache.svg
+toothache.svg = toothache.svg
+glasses.svg = glasses.svg
+wheelchair.svg = wheelchair.svg
+house.svg = house.svg
+school.svg = school.svg
+shop.svg = shop.svg
+park.svg = park_,_to.svg
